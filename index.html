@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>IBBA Club Multi-Team Roster Submission – Pixellot Advantage</title>
-  <meta name="description" content="IBBA multi-team roster submission with progress tracking and bulk operations." />
+  <title>Pixellot Multi-Team Roster Submission</title>
+  <meta name="description" content="Multi-team roster submission with progress tracking and bulk operations." />
 
   <style>
     :root {
@@ -372,11 +372,11 @@
 </head>
 <body>
   <div class="container" role="main">
-    <h1>🏀 IBBA Club Multi-Team Roster Submission</h1>
+    <h1>⚽ Pixellot Multi-Team Roster Submission</h1>
     <p class="subtitle">Submit rosters for multiple teams from your club • Powered by Pixellot Advantage</p>
 
     <div class="version-info" aria-live="polite">
-      <span id="versionBadge" class="version">Version 5.7.1 - VENUE TRACKING</span>
+<span id="versionBadge" class="version">Version 5.7.2 - LEAGUE RESTRICTIONS</span>
     <span class="date">Updated: September 2025</span>
     </div>
 
@@ -413,16 +413,18 @@
           <div class="grid">
             <div class="col-6">
               <label for="clubName" class="required tooltip">Club Name
-                <span class="tooltiptext">Enter your basketball club's official name (e.g., "Hapoel Kfar Saba", "Maccabi Tel Aviv")</span>
+                <span class="tooltiptext">Enter your football club's official name (e.g., "Real Madrid", "Barcelona FC")</span>
               </label>
-              <input id="clubName" name="clubName" type="text" placeholder="e.g., Hapoel Kfar Saba" autocomplete="organization" required />
+              <input id="clubName" name="clubName" type="text" placeholder="e.g., Real Madrid FC" autocomplete="organization" required />
               <div id="clubNameError" class="field-error" role="alert" aria-live="assertive"></div>
             </div>
             <div class="col-6">
               <label for="season" class="required tooltip">Season
-                <span class="tooltiptext">Select the basketball season year for this roster submission</span>
+                <span class="tooltiptext">Select the football season year for this roster submission</span>
               </label>
-              <select id="season" name="season" required></select>
+              <select id="season" name="season" required>
+                <option value="2025-2026">2025/26</option>
+              </select>
               <div id="seasonError" class="field-error" role="alert" aria-live="assertive"></div>
             </div>
           </div>
@@ -470,7 +472,7 @@
       <!-- Step 3: Rosters -->
       <div class="form-step" data-step="3">
         <div id="noTeamsMessage" class="no-teams-message">
-          <div class="icon">🏀</div>
+          <div class="icon">⚽</div>
           <h3>No Teams Added Yet</h3>
           <p>Go back to step 2 to add teams before managing rosters</p>
         </div>
@@ -492,7 +494,7 @@
               
               <!-- Players Section -->
               <div class="roster-section">
-                <h3>🎯 Players</h3>
+                <h3>⚽ Players</h3>
                 
                 <!-- Bulk Operations -->
                 <div class="bulk-ops">
@@ -515,9 +517,10 @@
                         <label for="bulkPosition"><strong>Choose Position</strong></label>
                         <select id="bulkPosition" class="bulk-select">
                           <option value="">Choose position to apply...</option>
-                          <option value="G">🏃‍♂️ Guard (G)</option>
-                          <option value="F">🏀 Forward (F)</option>
-                          <option value="C">🏢 Center (C)</option>
+                          <option value="GK">🥅 Goalkeeper (GK)</option>
+                          <option value="D">🛡️ Defender (D)</option>
+                          <option value="M">⚽ Midfielder (M)</option>
+                          <option value="F">🎯 Forward (F)</option>
                         </select>
                       </div>
                     </div>
@@ -554,7 +557,6 @@
                       <th style="width:90px">Jersey #</th>
                       <th style="min-width:160px">First Name</th>
                       <th style="min-width:160px">Last Name</th>
-                      <th style="width:90px">Height (CM)</th>
                       <th style="width:100px">Position</th>
                       <th style="min-width:220px">Email Address</th>
                     </tr>
@@ -677,18 +679,18 @@ const EmailJSConfig = Object.freeze({
     const DATA_SINK_URL = 'https://script.google.com/macros/s/AKfycbxchgyxazvH9t4N0prpLTboqeAlb6kRz6xUj-klQ1HIYtrZjs9qeKxWVqTttVJKdREj/exec';
     const DATA_SINK_KEY = 'Pixellot2@25';
 
-    const APP_VERSION = '5.7.1 - VENUE TRACKING';
+const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
     const BUILD_DATE = new Date().toISOString().slice(0,10);
 
     const CURRENT_SEASON_START_YEAR = 2025;
     const NEXT_SEASON_START_YEAR = 2026;
-    const SWITCHOVER_DATE = new Date(2026, 7, 1);
+    const SWITCHOVER_DATE = new Date(2026, 6, 1); // July 1, 2026 (month is 0-indexed)
     const FORCE_EXPOSE_NEXT_SEASON = false;
 
     const DEFAULT_PLAYER_ROWS = 16;
     const HARD_MAX_PLAYERS = 40;
     const MIN_REQUIRED_PLAYERS = 8; // Minimum required players per team
-    const STORAGE_KEY = "ibbaMultiTeamDraft_v570"; // bumped for venue tracking
+    const STORAGE_KEY = "pixellotMultiTeamDraft_v570"; // changed for general use
 
     // === ENHANCED SUBMISSION PROTECTION GLOBALS ===
     let submissionState = {
@@ -833,54 +835,31 @@ const EmailJSConfig = Object.freeze({
       return properCase(clean(s)); 
     }
 
-    // === Enhanced Height Validation ===
-    function normHeight(val) {
-      const h = parseInt(String(val).trim(), 10);
-      if (!Number.isFinite(h)) return '';
-      if (h < 100 || h > 272) return '';
-      return String(h);
-    }
-
-    function validateHeightInput(input) {
-      const value = input.value.trim();
-      if (!value) return true; // Empty is OK
-      
-      const height = parseInt(value, 10);
-      if (isNaN(height) || height < 100 || height > 272) {
-        input.classList.add('input-error');
-        input.setAttribute('aria-invalid', 'true');
-        return false;
-      } else {
-        input.classList.remove('input-error');
-        input.removeAttribute('aria-invalid');
-        return true;
-      }
-    }
-
     function leagueToEnglish(h) {
       const map = {
-        'רגיל': 'Regular',
-        'מחוזית': 'Regional',
+        'א': 'Division A',
+        'ב': 'Division B',
+        'ג': 'Division C',
         'ארצית': 'National',
         'לאומית': '2nd Division',
-        'על': '1st Division'
+        'על': '1st Division',
+        'לא רלוונטי': 'Not Applicable'
       };
       return map[h] || 'Unknown League';
     }
 
     function ageGroupToEnglish(h) {
       const map = {
-        'קט-סל ב': 'U11',
-        'קט-סל א': 'U12', 
-        'ילדים ב': 'U13 Boys',
-        'ילדות ב': 'U13 Girls',
-        'ילדים א': 'U14 Boys',
-        'ילדות א': 'U14 Girls',
-        'נערים ב': 'U15 Boys',
-        'נערות ב': 'U16 Girls',
-        'נערים א': 'U16 Boys',
-        'נערות א': 'U18 Girls',
-        'נוער': 'U18 Boys',
+        'טרום ג\'': 'U9',
+        'טרום ב\'': 'U10',
+        'טרום א\'': 'U11',
+        'ילדים ג\'': 'U12',
+        'ילדים ב\'': 'U13',
+        'ילדים א\'': 'U14',
+        'נערים ג\'': 'U15',
+        'נערים ב\'': 'U16',
+        'נערים א\'': 'U17',
+        'נוער': 'U19',
         'בוגרים': 'Adults Men',
         'בוגרות': 'Adults Women'
       };
@@ -888,7 +867,7 @@ const EmailJSConfig = Object.freeze({
     }
 
     function positionToFullName(pos) {
-      const map = { 'G': 'Guard', 'F': 'Forward', 'C': 'Center' };
+      const map = { 'GK': 'Goalkeeper', 'D': 'Defender', 'M': 'Midfielder', 'F': 'Forward' };
       return map[pos] || pos;
     }
 
@@ -898,24 +877,29 @@ const EmailJSConfig = Object.freeze({
     }
 
     function populateSeasonSelect() {
+      console.log('populateSeasonSelect called');
       const sel = document.getElementById('season');
-      if (!sel) return;
       
-      sel.innerHTML = '';
-      const seasons = [CURRENT_SEASON_START_YEAR];
-      const exposeNext = FORCE_EXPOSE_NEXT_SEASON || (new Date() >= SWITCHOVER_DATE);
-      if (exposeNext) seasons.push(NEXT_SEASON_START_YEAR);
-      
-      for (const y of seasons) {
-        const opt = document.createElement('option');
-        opt.value = `${y}-${y + 1}`;
-        opt.textContent = seasonLabel(y);
-        sel.appendChild(opt);
+      if (!sel) {
+        console.error('Season select element not found!');
+        return;
       }
       
-      // Set default value
-      const defaultYear = exposeNext ? NEXT_SEASON_START_YEAR : CURRENT_SEASON_START_YEAR;
-      sel.value = `${defaultYear}-${defaultYear + 1}`;
+      // Check if we should show the next season (2026/27)
+      const shouldShowNext = FORCE_EXPOSE_NEXT_SEASON || (new Date() >= SWITCHOVER_DATE);
+      console.log('Should show 2026/27 season:', shouldShowNext, 'Current date:', new Date(), 'Switchover date:', SWITCHOVER_DATE);
+      
+      if (shouldShowNext) {
+        // Only add 2026/27 if it's not already there
+        const existingNext = sel.querySelector('option[value="2026-2027"]');
+        if (!existingNext) {
+          const option2 = document.createElement('option');
+          option2.value = '2026-2027';
+          option2.textContent = '2026/27';
+          sel.appendChild(option2);
+          console.log('Added 2026/27 option');
+        }
+      }
     }
 
     // === Enhanced Multi-Step Navigation ===
@@ -1192,21 +1176,13 @@ const EmailJSConfig = Object.freeze({
       const players = team.players || [];
       for (let i = 0; i < players.length; i++) {
         const player = players[i];
-        const hasAny = player.jersey || player.first || player.last || player.position || player.email || player.height;
+        const hasAny = player.jersey || player.first || player.last || player.position || player.email;
         
         if (hasAny) {
           if (!normJersey(player.jersey)) return `Player ${i + 1} is missing jersey number`;
           if (!player.first?.trim()) return `Player ${i + 1} is missing first name`;
           if (!player.last?.trim()) return `Player ${i + 1} is missing last name`;
           if (!player.position) return `Player ${i + 1} is missing position`;
-          
-          // Validate height if provided
-          if (player.height) {
-            const height = parseInt(player.height, 10);
-            if (isNaN(height) || height < 100 || height > 272) {
-              return `Player ${i + 1} has invalid height (must be between 100-272 cm)`;
-            }
-          }
         }
       }
       return null;
@@ -1399,41 +1375,49 @@ const EmailJSConfig = Object.freeze({
       });
     }
 
-    function updateLeagueOptions(ageGroup, selectElement) {
-      selectElement.innerHTML = '<option value="">Select League</option>';
+function updateLeagueOptions(ageGroup, selectElement) {
+  selectElement.innerHTML = '<option value="">Select League</option>';
+  
+  // Check if this is a young age group (U9-U14) where league is not applicable
+  const youngAgeGroups = ['טרום ג\'', 'טרום ב\'', 'טרום א\'', 'ילדים ג\'', 'ילדים ב\'', 'ילדים א\''];
+  const isYoungAgeGroup = youngAgeGroups.includes(ageGroup);
+  
+  if (ageGroup) {
+    if (isYoungAgeGroup) {
+      // For young age groups (U9-U14), add "לא רלוונטי" option and disable
+      const option = document.createElement('option');
+      option.value = 'לא רלוונטי';
+      option.textContent = 'לא רלוונטי';
+      option.selected = true;
+      selectElement.appendChild(option);
+      selectElement.disabled = true;
+      return 'לא רלוונטי'; // Auto-select this value
+    } else {
+      // For older age groups (U15+), show league options (removed מחוזית)
+      const leagues = [
+        { value: 'א', text: 'א' },
+        { value: 'ב', text: 'ב' },
+        { value: 'ג', text: 'ג' },
+        { value: 'ארצית', text: 'ארצית' },
+        { value: 'לאומית', text: 'לאומית' },
+        { value: 'על', text: 'על' }
+      ];
       
-      const noLeagueAgeGroups = ['קט-סל ב', 'קט-סל א', 'ילדים ב', 'ילדות ב'];
-      
-      if (noLeagueAgeGroups.includes(ageGroup)) {
+      leagues.forEach(league => {
         const option = document.createElement('option');
-        option.value = 'רגיל';
-        option.textContent = 'רגיל';
+        option.value = league.value;
+        option.textContent = league.text;
         selectElement.appendChild(option);
-        selectElement.value = 'רגיל';
-        selectElement.disabled = true;
-        return 'רגיל';
-      } else if (ageGroup) {
-        const leagues = [
-          { value: 'מחוזית', text: 'מחוזית' },
-          { value: 'ארצית', text: 'ארצית' },
-          { value: 'לאומית', text: 'לאומית' },
-          { value: 'על', text: 'על' }
-        ];
-        
-        leagues.forEach(league => {
-          const option = document.createElement('option');
-          option.value = league.value;
-          option.textContent = league.text;
-          selectElement.appendChild(option);
-        });
-        
-        selectElement.disabled = false;
-      } else {
-        selectElement.disabled = false;
-      }
+      });
       
-      return null;
+      selectElement.disabled = false;
     }
+  } else {
+    selectElement.disabled = true;
+  }
+  
+  return null;
+}
 
     function renderTeams() {
       const container = document.getElementById('teamsContainer');
@@ -1463,34 +1447,33 @@ const EmailJSConfig = Object.freeze({
               <label class="tooltip">Camera Venue
                 <span class="tooltiptext">Optional: Enter the venue/location where the Pixellot camera is installed for this team's games.</span>
               </label>
-              <input type="text" value="${team.venue || ''}" placeholder="e.g., Main Gym, Court A (optional)" 
+              <input type="text" value="${team.venue || ''}" placeholder="e.g., Main Stadium, Field A (optional)" 
                      onchange="updateTeam(${team.id}, 'venue', this.value)" 
                      oninput="updateTeam(${team.id}, 'venue', this.value)" />
             </div>
             <div>
               <label class="required tooltip">Age Group
-                <span class="tooltiptext">Required: Select the age category for this team (e.g., U16 Boys, U13 Girls, Adults)</span>
+                <span class="tooltiptext">Required: Select the age category for this team (e.g., U16, U13, Adults)</span>
               </label>
               <select onchange="updateTeam(${team.id}, 'ageGroup', this.value); updateLeagueForTeam(${team.id}, this.value)">
                 <option value="">Select Age Group</option>
-                <option value="קט-סל ב" ${team.ageGroup === 'קט-סל ב' ? 'selected' : ''}>קט-סל ב (U11)</option>
-                <option value="קט-סל א" ${team.ageGroup === 'קט-סל א' ? 'selected' : ''}>קט-סל א (U12)</option>
-                <option value="ילדים ב" ${team.ageGroup === 'ילדים ב' ? 'selected' : ''}>ילדים ב (U13 Boys)</option>
-                <option value="ילדות ב" ${team.ageGroup === 'ילדות ב' ? 'selected' : ''}>ילדות ב (U13 Girls)</option>
-                <option value="ילדים א" ${team.ageGroup === 'ילדים א' ? 'selected' : ''}>ילדים א (U14 Boys)</option>
-                <option value="ילדות א" ${team.ageGroup === 'ילדות א' ? 'selected' : ''}>ילדות א (U14 Girls)</option>
-                <option value="נערים ב" ${team.ageGroup === 'נערים ב' ? 'selected' : ''}>נערים ב (U15 Boys)</option>
-                <option value="נערות ב" ${team.ageGroup === 'נערות ב' ? 'selected' : ''}>נערות ב (U16 Girls)</option>
-                <option value="נערים א" ${team.ageGroup === 'נערים א' ? 'selected' : ''}>נערים א (U16 Boys)</option>
-                <option value="נערות א" ${team.ageGroup === 'נערות א' ? 'selected' : ''}>נערות א (U18 Girls)</option>
-                <option value="נוער" ${team.ageGroup === 'נוער' ? 'selected' : ''}>נוער (U18 Boys)</option>
+                <option value="טרום ג'" ${team.ageGroup === 'טרום ג\'' ? 'selected' : ''}>טרום ג' (U9)</option>
+                <option value="טרום ב'" ${team.ageGroup === 'טרום ב\'' ? 'selected' : ''}>טרום ב' (U10)</option>
+                <option value="טרום א'" ${team.ageGroup === 'טרום א\'' ? 'selected' : ''}>טרום א' (U11)</option>
+                <option value="ילדים ג'" ${team.ageGroup === 'ילדים ג\'' ? 'selected' : ''}>ילדים ג' (U12)</option>
+                <option value="ילדים ב'" ${team.ageGroup === 'ילדים ב\'' ? 'selected' : ''}>ילדים ב' (U13)</option>
+                <option value="ילדים א'" ${team.ageGroup === 'ילדים א\'' ? 'selected' : ''}>ילדים א' (U14)</option>
+                <option value="נערים ג'" ${team.ageGroup === 'נערים ג\'' ? 'selected' : ''}>נערים ג' (U15)</option>
+                <option value="נערים ב'" ${team.ageGroup === 'נערים ב\'' ? 'selected' : ''}>נערים ב' (U16)</option>
+                <option value="נערים א'" ${team.ageGroup === 'נערים א\'' ? 'selected' : ''}>נערים א' (U17)</option>
+                <option value="נוער" ${team.ageGroup === 'נוער' ? 'selected' : ''}>נוער (U19)</option>
                 <option value="בוגרים" ${team.ageGroup === 'בוגרים' ? 'selected' : ''}>בוגרים (Adults Men)</option>
                 <option value="בוגרות" ${team.ageGroup === 'בוגרות' ? 'selected' : ''}>בוגרות (Adults Women)</option>
               </select>
             </div>
             <div>
               <label class="required tooltip">League
-                <span class="tooltiptext">Required: Select the competition level. Some age groups automatically assign "Regular" league.</span>
+                <span class="tooltiptext">Required: Select the competition level.</span>
               </label>
               <select id="league_${team.id}" onchange="updateTeam(${team.id}, 'league', this.value)">
                 <option value="">Select League</option>
@@ -1607,7 +1590,7 @@ const EmailJSConfig = Object.freeze({
       
       team.players.forEach((player, idx) => {
         const rowIdx = idx + 1;
-        const fields = ['jersey', 'first', 'last', 'height', 'position', 'email'];
+        const fields = ['jersey', 'first', 'last', 'position', 'email'];
         fields.forEach(field => {
           const input = document.querySelector(`input[name="player${rowIdx}_${field}"], select[name="player${rowIdx}_${field}"]`);
           if (input && player[field] !== undefined) {
@@ -1679,16 +1662,14 @@ const EmailJSConfig = Object.freeze({
         const jersey = normJersey(document.querySelector(`input[name="player${i}_jersey"]`)?.value || '');
         const first = ucName(document.querySelector(`input[name="player${i}_first"]`)?.value || '');
         const last = ucName(document.querySelector(`input[name="player${i}_last"]`)?.value || '');
-        const height = normHeight(document.querySelector(`input[name="player${i}_height"]`)?.value || '');
         const position = document.querySelector(`select[name="player${i}_position"]`)?.value || '';
         const email = formatEmail(document.querySelector(`input[name="player${i}_email"]`)?.value || '');
         
-        if (jersey || first || last || height || position || email) {
+        if (jersey || first || last || position || email) {
           team.players.push({
             jersey: jersey,
             first: first,
             last: last,
-            height: height,
             position: position,
             email: email
           });
@@ -1742,13 +1723,13 @@ const EmailJSConfig = Object.freeze({
           <td><input type="number" min="0" max="99" step="1" name="player${idx}_jersey" class="jersey-input" placeholder="#" inputmode="numeric" aria-label="Jersey number for player ${idx}" /></td>
           <td><input type="text" name="player${idx}_first" placeholder="First name" aria-label="First name for player ${idx}" /></td>
           <td><input type="text" name="player${idx}_last" placeholder="Last name" aria-label="Last name for player ${idx}" /></td>
-          <td><input type="number" min="100" max="272" step="1" name="player${idx}_height" placeholder="CM" inputmode="numeric" class="jersey-input" aria-label="Height for player ${idx}" /></td>
           <td>
             <select name="player${idx}_position" aria-label="Position for player ${idx}">
               <option value="">-</option>
-              <option value="G">G</option>
+              <option value="GK">GK</option>
+              <option value="D">D</option>
+              <option value="M">M</option>
               <option value="F">F</option>
-              <option value="C">C</option>
             </select>
           </td>
           <td><input type="email" name="player${idx}_email" placeholder="Email (optional)" aria-label="Email for player ${idx}" /></td>
@@ -1765,7 +1746,6 @@ const EmailJSConfig = Object.freeze({
       hookDuplicateListeners();
       hookBulkSelectionListeners();
       hookEmailValidationListeners();
-      hookHeightValidationListeners();
       bumpRowCount();
     }
 
@@ -1777,7 +1757,6 @@ const EmailJSConfig = Object.freeze({
       hookDuplicateListeners();
       hookBulkSelectionListeners();
       hookEmailValidationListeners();
-      hookHeightValidationListeners();
       bumpRowCount();
     }
 
@@ -1807,28 +1786,6 @@ const EmailJSConfig = Object.freeze({
         input.removeEventListener('input', handleEmailInput);
         input.addEventListener('input', handleEmailInput);
       });
-    }
-
-    function hookHeightValidationListeners() {
-      document.querySelectorAll('input[name*="_height"]').forEach(input => {
-        input.removeEventListener('input', handleHeightInput);
-        input.addEventListener('input', handleHeightInput);
-        
-        input.removeEventListener('blur', handleHeightBlur);
-        input.addEventListener('blur', handleHeightBlur);
-      });
-    }
-
-    function handleHeightInput(e) {
-      // Allow typing but remove error styling
-      e.target.classList.remove('input-error');
-      e.target.removeAttribute('aria-invalid');
-    }
-
-    function handleHeightBlur(e) {
-      if (validateHeightInput(e.target)) {
-        saveCurrentTeamRoster();
-      }
     }
 
     function handleEmailInput(e) {
@@ -2045,7 +2002,7 @@ const EmailJSConfig = Object.freeze({
         const completeStaff = team.staff?.filter(s => s.first && s.last) || [];
         
         html += '<div class="overview-card">';
-        html += `<h3>🏀 ${fullName}</h3>`;
+        html += `<h3>⚽ ${fullName}</h3>`;
         if (team.nickname && team.nickname.trim()) {
           html += `<p><strong>Nickname:</strong> ${team.nickname}</p>`;
         }
@@ -2063,9 +2020,8 @@ const EmailJSConfig = Object.freeze({
         if (completePlayers.length > 0) {
           html += '<h4>Players:</h4><ul style="margin: 0; padding-left: 20px; font-size: 14px;">';
           completePlayers.forEach(p => {
-            const heightText = p.height ? ` | Height: ${p.height}cm` : '';
             const emailText = p.email ? ` | ${p.email}` : '';
-            html += `<li>#${p.jersey} ${p.first} ${p.last} (${positionToFullName(p.position)})${heightText}${emailText}</li>`;
+            html += `<li>#${p.jersey} ${p.first} ${p.last} (${positionToFullName(p.position)})${emailText}</li>`;
           });
           html += '</ul>';
         } else {
@@ -2109,7 +2065,6 @@ const EmailJSConfig = Object.freeze({
             jersey: p.jersey,
             firstName: p.first,
             lastName: p.last,
-            height: p.height || '',
             position: p.position,
             email: p.email || ''
           })) || [],
@@ -2124,121 +2079,128 @@ const EmailJSConfig = Object.freeze({
       };
     }
 
-    function buildSubmissionSummary(data) {
-      let summary = '';
-      summary += 'IBBA MULTI-TEAM ROSTER SUBMISSION\n';
-      summary += '===================================\n\n';
-      summary += `Club: ${data.clubName}\n`;
-      summary += `Season: ${data.season}\n`;
-      summary += `Submitted by: ${data.submitterName}\n`;
-      summary += `Email: ${data.submitterEmail}\n`;
-      summary += `Date: ${new Date().toLocaleString()}\n`;
-      summary += `Version: ${APP_VERSION}\n`;
-      summary += `Total Teams: ${data.teams.length}\n`;
-      summary += `Total Players: ${data.teams.reduce((sum, team) => sum + team.players.length, 0)}\n\n`;
-      
-      data.teams.forEach((team, idx) => {
-        summary += `TEAM ${idx + 1}: ${team.fullName}\n`;
-        if (team.nickname && team.nickname.trim()) {
-          summary += `Nickname: ${team.nickname}\n`;
-        }
-        if (team.venue && team.venue.trim()) {
-          summary += `Venue: ${team.venue}\n`;
-        }
-        summary += `Age Group: ${team.ageGroupEnglish}\n`;
-        summary += `League: ${team.leagueEnglish}\n`;
-        summary += `Players: ${team.players.length}\n`;
-        summary += `Staff: ${team.staff.length}\n\n`;
-        
-        if (team.players.length > 0) {
-          summary += 'CSV FORMAT FOR COPYING:\n';
-          summary += '=======================\n';
-          team.players.forEach(p => {
-            const email = p.email || '';
-            summary += `${p.jersey},${p.firstName},${p.lastName},${email},${p.position}\n`;
-          });
-          summary += '\n';
-          
-          summary += `PLAYERS (${team.players.length}) - Sorted by Jersey Number:\n`;
-          summary += '------------------------------------------------------------\n';
-          team.players.forEach(p => {
-            const heightText = p.height ? ` | Height: ${p.height}` : '';
-            const emailText = p.email ? ` | Email: ${p.email}` : '';
-            summary += `#${p.jersey} - Name: ${p.firstName} ${p.lastName} | Position: ${positionToFullName(p.position)}${heightText}${emailText}\n`;
-          });
-          summary += '\n';
-        }
-        
-        if (team.staff.length > 0) {
-          summary += 'COACHING STAFF:\n';
-          summary += '----------------------------\n';
-          team.staff.forEach(s => {
-            const emailText = s.email ? ` | ${s.email}` : '';
-            const phoneText = s.phone ? ` | ${s.phone}` : '';
-            summary += `${s.role}: ${s.firstName} ${s.lastName}${emailText}${phoneText}\n`;
-          });
-          summary += '\n';
-        }
-        
-        summary += '---\n\n';
-      });
-      
-      return summary;
+function buildSubmissionSummary(data) {
+  let summary = '';
+  summary += 'PIXELLOT MULTI-TEAM ROSTER SUBMISSION\n';
+  summary += '===================================\n\n';
+  summary += `Club: ${data.clubName}\n`;
+  summary += `Season: ${data.season}\n`;
+  summary += `Submitted by: ${data.submitterName}\n`;
+  summary += `Email: ${data.submitterEmail}\n`;
+  summary += `Date: ${new Date().toLocaleString()}\n`;
+  summary += `Version: ${APP_VERSION}\n`;
+  summary += `Total Teams: ${data.teams.length}\n`;
+  summary += `Total Players: ${data.teams.reduce((sum, team) => sum + team.players.length, 0)}\n\n`;
+  
+  data.teams.forEach((team, idx) => {
+    summary += `TEAM ${idx + 1}: ${team.fullName}\n`;
+    if (team.nickname && team.nickname.trim()) {
+      summary += `Nickname: ${team.nickname}\n`;
     }
-
-    function downloadCSV(data) {
-      const BOM = '\uFEFF';
-      let csv = `IBBA Multi-Team Roster Submission - Pixellot Advantage - Version ${APP_VERSION}\n`;
-      csv += `Generated: ${new Date().toLocaleString()}\n\n`;
-      csv += `Club Name: ${data.clubName}\n`;
-      csv += `Season: ${data.season} (${seasonLabel(parseInt(data.season.split('-')[0], 10))})\n`;
-      csv += `Submitted by: ${data.submitterName}\n`;
-      csv += `Contact Email: ${data.submitterEmail}\n`;
-      csv += `Total Teams: ${data.teams.length}\n\n`;
-      
-      data.teams.forEach((team, idx) => {
-        csv += `TEAM ${idx + 1}: ${team.fullName}\n`;
-        if (team.nickname && team.nickname.trim()) {
-          csv += `Nickname: ${team.nickname}\n`;
-        }
-        if (team.venue && team.venue.trim()) {
-          csv += `Venue: ${team.venue}\n`;
-        }
-        csv += `Age Group: ${team.ageGroupEnglish}\n`;
-        csv += `League: ${team.leagueEnglish}\n\n`;
-        
-        if (team.players.length > 0) {
-          csv += 'PLAYERS\n';
-          csv += 'Jersey,First Name,Last Name,Email,Position,Height\n';
-          team.players.forEach(p => {
-            csv += `${p.jersey},"${p.firstName}","${p.lastName}","${p.email}","${p.position}","${p.height}"\n`;
-          });
-          csv += '\n';
-        }
-        
-        if (team.staff.length > 0) {
-          csv += 'STAFF\n';
-          csv += 'First Name,Last Name,Email,Phone,Role\n';
-          team.staff.forEach(s => {
-            csv += `"${s.firstName}","${s.lastName}","${s.email}","${s.phone}","${s.role}"\n`;
-          });
-          csv += '\n';
-        }
-        
-        csv += '---\n\n';
-      });
-      
-      const blob = new Blob([BOM + csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ibba_${data.clubName.replace(/[^a-z0-9\u0590-\u05FF]/gi, '_').toLowerCase()}_${data.season}_multi_team_roster_v${APP_VERSION.replace(/[^a-z0-9]/gi, '_')}.csv`;
-      document.body.appendChild(a); 
-      a.click(); 
-      document.body.removeChild(a); 
-      URL.revokeObjectURL(url);
+    if (team.venue && team.venue.trim()) {
+      summary += `Venue: ${team.venue}\n`;
     }
+    summary += `Age Group: ${team.ageGroupEnglish}\n`;
+    summary += `League: ${team.leagueEnglish}\n`;
+    summary += `Players: ${team.players.length}\n`;
+    summary += `Staff: ${team.staff.length}\n\n`;
+    
+    if (team.players.length > 0) {
+      summary += 'CSV FORMAT FOR COPYING:\n';
+      summary += '=======================\n';
+      team.players.forEach(p => {
+        const email = p.email || '';
+        summary += `${p.jersey},${p.firstName},${p.lastName},${email},${p.position}\n`;
+      });
+      summary += '\n';
+      
+      summary += `PLAYERS (${team.players.length}) - Sorted by Jersey Number:\n`;
+      summary += '------------------------------------------------------------\n';
+      team.players.forEach(p => {
+        const emailText = p.email ? ` | Email: ${p.email}` : '';
+        summary += `#${p.jersey} - Name: ${p.firstName} ${p.lastName} | Position: ${positionToFullName(p.position)}${emailText}\n`;
+      });
+      summary += '\n';
+    }
+    
+    if (team.staff.length > 0) {
+      summary += 'COACHING STAFF:\n';
+      summary += '----------------------------\n';
+      team.staff.forEach(s => {
+        const emailText = s.email ? ` | ${s.email}` : '';
+        const phoneText = s.phone ? ` | ${s.phone}` : '';
+        summary += `${s.role}: ${s.firstName} ${s.lastName}${emailText}${phoneText}\n`;
+      });
+      summary += '\n';
+    }
+    
+    summary += '---\n\n';
+  });
+  
+  summary += '--\n';
+  summary += 'Submitted via Pixellot Roster Form\n';
+  summary += 'Pixellot Advantage System\n';
+  summary += 'Email sent via EmailJS.com\n';
+  
+  return summary;
+}
 
+function downloadCSV(data) {
+  const BOM = '\uFEFF';
+  let csv = `Pixellot Multi-Team Roster Submission - Version ${APP_VERSION}\n`;
+  csv += `Generated: ${new Date().toLocaleString()}\n\n`;
+  csv += `Club Name: ${data.clubName}\n`;
+  csv += `Season: ${data.season} (${seasonLabel(parseInt(data.season.split('-')[0], 10))})\n`;
+  csv += `Submitted by: ${data.submitterName}\n`;
+  csv += `Contact Email: ${data.submitterEmail}\n`;
+  csv += `Total Teams: ${data.teams.length}\n\n`;
+  
+  data.teams.forEach((team, idx) => {
+    csv += `TEAM ${idx + 1}: ${team.fullName}\n`;
+    if (team.nickname && team.nickname.trim()) {
+      csv += `Nickname: ${team.nickname}\n`;
+    }
+    if (team.venue && team.venue.trim()) {
+      csv += `Venue: ${team.venue}\n`;
+    }
+    csv += `Age Group: ${team.ageGroupEnglish}\n`;
+    csv += `League: ${team.leagueEnglish}\n\n`;
+    
+    if (team.players.length > 0) {
+      csv += 'PLAYERS\n';
+      csv += 'Jersey,First Name,Last Name,Email,Position\n';
+      team.players.forEach(p => {
+        csv += `${p.jersey},${p.firstName},${p.lastName},${p.email || ''},${p.position}\n`;
+      });
+      csv += '\n';
+    }
+    
+    if (team.staff.length > 0) {
+      csv += 'STAFF\n';
+      csv += 'First Name,Last Name,Email,Phone,Role\n';
+      team.staff.forEach(s => {
+        csv += `${s.firstName},${s.lastName},${s.email || ''},${s.phone || ''},${s.role}\n`;
+      });
+      csv += '\n';
+    }
+    
+    csv += '---\n\n';
+  });
+  
+  const blob = new Blob([BOM + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `pixellot_${data.clubName.replace(/[^a-z0-9\u0590-\u05FF]/gi, '_').toLowerCase()}_${data.season}_multi_team_roster_v${APP_VERSION.replace(/[^a-z0-9]/gi, '_')}.csv`;
+  document.body.appendChild(a); 
+  a.click(); 
+  document.body.removeChild(a); 
+  URL.revokeObjectURL(url);
+}
+
+    // All the remaining functions from the original code...
+    // (Enhanced Local Storage, UI Protection, Modal Functions, etc.)
+    
     // === Enhanced Local Storage ===
     function saveDraft() {
       if (activeTeamId) {
@@ -2307,7 +2269,7 @@ const EmailJSConfig = Object.freeze({
     }
 
     function generateSubmissionId() {
-      return 'ibba_multi_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+      return 'pixellot_multi_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
     }
 
     function delay(ms) {
@@ -2315,7 +2277,6 @@ const EmailJSConfig = Object.freeze({
     }
 
     function showQuickMessage(message, type = 'info') {
-      // Show a quick toast message
       const toast = document.createElement('div');
       toast.className = 'quick-message ' + type;
       toast.textContent = message;
@@ -2441,9 +2402,9 @@ const EmailJSConfig = Object.freeze({
       showFullScreenModal(`
         <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold; animation: pulse 2s infinite;">✓</div>
         <h2 style="margin: 0 0 20px; color: #10b981; font-size: 1.8rem;">Multi-Team Rosters Submitted Successfully!</h2>
-        <p style="margin: 10px 0; color: #374151; line-height: 1.5;"><strong>Your IBBA club's ${clubData.teams.length} team roster${clubData.teams.length !== 1 ? 's have' : ' has'} been submitted.</strong></p>
+        <p style="margin: 10px 0; color: #374151; line-height: 1.5;"><strong>Your club's ${clubData.teams.length} team roster${clubData.teams.length !== 1 ? 's have' : ' has'} been submitted.</strong></p>
         <p style="margin: 10px 0; color: #374151; line-height: 1.5;">• CSV file downloaded to your device<br>
-           • Data saved to IBBA system<br>
+           • Data saved to Pixellot system<br>
            • All roster information processed</p>
         <div style="margin: 20px 0; padding: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; color: #166534;">
           <strong>Next Steps:</strong><br>
@@ -2498,7 +2459,7 @@ const EmailJSConfig = Object.freeze({
         // Derive season label and a clear, descriptive subject
         const seasonStartYear = parseInt(submissionData.season.split('-')[0], 10);
         const seasonShort = seasonLabel(seasonStartYear);
-        const emailSubject = `IBBA Roster: ${submissionData.clubName} (${seasonShort}) – Multi-Team`;
+        const emailSubject = `Pixellot Roster: ${submissionData.clubName} (${seasonShort}) – Multi-Team`;
 
         const submissionParams = {
           submission_id: submissionState.submissionId,
@@ -2556,12 +2517,36 @@ const EmailJSConfig = Object.freeze({
         // Success!
         showSubmissionSuccess();
 
+        function showPartialSuccess(dataSaveSuccess) {
+  hideEnhancedModal();
+  unlockUI();
+  
+  const ok = document.getElementById('okMsg');
+  ok.textContent = `⚠️ CSV downloaded successfully, but email system failed. Please send CSV manually.`;
+  ok.style.display = 'block';
+  document.getElementById('newBtn').style.display = 'inline-block';
+  
+  // Show partial success modal
+  showFullScreenModal(`
+    <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: #f59e0b; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem;">⚠</div>
+    <h2 style="margin: 0 0 20px; color: #f59e0b; font-size: 1.8rem;">Partial Success</h2>
+    <p style="margin: 10px 0; color: #374151; line-height: 1.5;"><strong>Your CSV file was downloaded successfully!</strong></p>
+    <p style="margin: 10px 0; color: #374151; line-height: 1.5;">However, the email confirmation system failed to send.</p>
+    <div style="margin: 20px 0; padding: 16px; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 8px; color: #92400e;">
+      <strong>Next Steps:</strong><br>
+      Please email the downloaded CSV file to: <strong>pixellotibba@gmail.com</strong><br>
+      ${dataSaveSuccess ? 'Your data was saved to our system.' : 'Data backup may have failed - please include your details in the email.'}
+    </div>
+    <button type="button" onclick="hideEnhancedModal()" style="margin-top: 20px; padding: 12px 18px; background: #3b82f6; color: white; border: none; border-radius: 10px; font-weight: 800; cursor: pointer;">
+      Continue
+    </button>
+  `);
+}
       } catch (error) {
         console.error('💥 Multi-team process failed:', error);
         throw error;
       }
     }
-
 
     // === SUCCESS AND ERROR HANDLING ===
     function showSubmissionSuccess() {
@@ -2778,6 +2763,31 @@ const payload = {
       });
     }
 
+    // === Initialize ===
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('DOM loaded, initializing form...');
+      
+      document.getElementById('versionBadge').textContent = `Version ${APP_VERSION}`;
+      
+      // Initialize season dropdown first
+      populateSeasonSelect();
+      console.log('Season select populated');
+      
+      updateProgress();
+      renderTeams();
+      
+      // Setup improved submission handler
+      setupImprovedSubmissionHandler();
+      setupEventListeners();
+      
+      // Initial validation state
+      setTimeout(() => {
+        updateNextButtonState();
+      }, 100);
+      
+      console.log('Pixellot Multi-Team Form with venue tracking initialized');
+    });
+
     function setupEventListeners() {
       // Navigation
       document.getElementById('nextBtn').addEventListener('click', (e) => {
@@ -2896,25 +2906,6 @@ const payload = {
         }
       });
     }
-
-    // === Initialize ===
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('versionBadge').textContent = `Version ${APP_VERSION}`;
-      populateSeasonSelect();
-      updateProgress();
-      renderTeams();
-      
-      // Setup improved submission handler
-      setupImprovedSubmissionHandler();
-      setupEventListeners();
-      
-      // Initial validation state
-      setTimeout(() => {
-        updateNextButtonState();
-      }, 100);
-      
-      console.log('IBBA Multi-Team Form with venue tracking initialized');
-    });
   </script>
 </body>
 </html>
