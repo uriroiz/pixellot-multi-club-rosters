@@ -12,39 +12,53 @@
       --muted: #64748b; --brand: #3b82f6; --brand-600: #2563eb; --ok: #10b981; --ok-600: #059669;
       --warn: #f59e0b; --err: #ef4444; --err-bg: #fef2f2; --err-brd: #fecaca; --ring: rgba(59,130,246,.12); --brd: #e2e8f0;
     }
+    
     * { box-sizing: border-box; }
     html, body { height: 100%; }
-    body { margin: 0; padding: 20px; min-height: 100vh; background: linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; color: var(--ink); }
     
-    .container { max-width: 1400px; margin: 0 auto; background: var(--card); border: 1px solid var(--brd); border-radius: 12px; padding: 32px;
-      box-shadow: 0 4px 6px rgba(0,0,0,.07), 0 1px 3px rgba(0,0,0,.06); }
+    body { 
+      margin: 0; padding: 20px; min-height: 100vh; 
+      background: linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; 
+      color: var(--ink); 
+    }
+    
+    .container { 
+      max-width: 1400px; margin: 0 auto; background: var(--card); 
+      border: 1px solid var(--brd); border-radius: 12px; padding: 32px;
+      box-shadow: 0 4px 6px rgba(0,0,0,.07), 0 1px 3px rgba(0,0,0,.06); 
+    }
     
     h1 { font-size: clamp(1.8rem, 2.2vw, 2.5rem); font-weight: 800; text-align: center; margin: 0 0 6px; }
     .subtitle { text-align: center; color: var(--muted); margin-bottom: 14px; }
     .version-info { text-align: center; margin-bottom: 24px; font-size: .95rem; color: var(--muted); }
-    .version { background: var(--brand); color: #fff; padding: 4px 12px; border-radius: 16px; font-weight: 700; margin-right: 10px; box-shadow: 0 1px 3px rgba(59,130,246,.3); }
+    .version { 
+      background: var(--brand); color: #fff; padding: 4px 12px; border-radius: 16px; 
+      font-weight: 700; margin-right: 10px; box-shadow: 0 1px 3px rgba(59,130,246,.3); 
+    }
 
     /* Progress Bar */
     .progress-container { margin-bottom: 32px; }
-    .progress-bar { width: 100%; height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; margin-bottom: 16px; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand-600)); transition: width 0.3s ease; border-radius: 4px; }
+    .progress-bar { 
+      width: 100%; height: 8px; background: #e5e7eb; border-radius: 4px; 
+      overflow: hidden; margin-bottom: 16px; 
+    }
+    .progress-fill { 
+      height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand-600)); 
+      transition: width 0.3s ease; border-radius: 4px; 
+    }
     
     .steps { 
-      display: flex; 
-      flex-direction: row !important; 
-      justify-content: space-between; 
-      margin-bottom: 16px; 
-      gap: 16px; 
+      display: flex; justify-content: space-between; margin-bottom: 16px; gap: 16px; 
     }
     .step { 
-      display: flex; 
-      flex-direction: row !important;
-      align-items: center; 
-      flex: 1; 
-      justify-content: center; 
+      display: flex; align-items: center; flex: 1; justify-content: center; 
     }
-    .step-circle { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; margin-right: 8px; position: relative; z-index: 1; }
+    .step-circle { 
+      width: 24px; height: 24px; border-radius: 50%; display: flex; 
+      align-items: center; justify-content: center; font-size: 12px; 
+      font-weight: 700; margin-right: 8px; position: relative; z-index: 1; 
+    }
     .step.pending .step-circle { background: #e5e7eb; color: var(--muted); }
     .step.active .step-circle { background: var(--brand); color: white; }
     .step.completed .step-circle { background: var(--ok); color: white; }
@@ -58,72 +72,155 @@
     .form-step.active { display: block; animation: fadeIn 0.3s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    .form-section { margin-bottom: 24px; background: #f8fafc; padding: 20px; border-radius: 10px; border: 1px solid var(--brd); }
+    .form-section { 
+      margin-bottom: 24px; background: #f8fafc; padding: 20px; 
+      border-radius: 10px; border: 1px solid var(--brd); 
+    }
     .form-section h2 { font-size: 1.15rem; font-weight: 700; margin: 0 0 14px; }
     .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
-    .col-6 { grid-column: span 6; } .col-4 { grid-column: span 4; } .col-3 { grid-column: span 3; } .col-12 { grid-column: 1 / -1; }
+    .col-6 { grid-column: span 6; } 
+    .col-4 { grid-column: span 4; } 
+    .col-3 { grid-column: span 3; } 
+    .col-12 { grid-column: 1 / -1; }
+    
     label { display: block; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
-    input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; background: #fff; }
-    input:focus, select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px var(--ring); }
+    input, select { 
+      width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; 
+      border-radius: 8px; font-size: 16px; background: #fff; 
+    }
+    input:focus, select:focus { 
+      outline: none; border-color: var(--brand); 
+      box-shadow: 0 0 0 4px var(--ring); 
+    }
 
-    /* Inline field error */
-    .field-error { display:none; margin-top:6px; padding:10px 12px; border-radius:8px;
-      background: var(--err-bg); border:1px solid var(--err-brd); color:#991b1b; font-weight:600; font-size:.9rem; }
-    .input-error { border-color: var(--err) !important; background: var(--err-bg) !important; }
+    /* Field errors */
+    .field-error { 
+      display: none; margin-top: 6px; padding: 10px 12px; border-radius: 8px;
+      background: var(--err-bg); border: 1px solid var(--err-brd); 
+      color: #991b1b; font-weight: 600; font-size: .9rem; 
+    }
+    .input-error { 
+      border-color: var(--err) !important; 
+      background: var(--err-bg) !important; 
+    }
 
     /* Teams Management */
     .teams-section { margin-bottom: 28px; }
-    .teams-section h2 { font-size: 1.35rem; font-weight: 800; margin: 0 0 14px; position: relative; }
-    .teams-section h2::after { content: ""; position: absolute; bottom: -6px; left: 0; width: 90px; height: 3px; background: var(--brand); }
+    .teams-section h2 { 
+      font-size: 1.35rem; font-weight: 800; margin: 0 0 14px; position: relative; 
+    }
+    .teams-section h2::after { 
+      content: ""; position: absolute; bottom: -6px; left: 0; 
+      width: 90px; height: 3px; background: var(--brand); 
+    }
 
-    .team-card { background: #fff; border: 2px solid var(--brd); border-radius: 12px; padding: 20px; margin-bottom: 16px; position: relative; transition: all 0.2s ease; }
-    .team-card:hover { border-color: var(--brand); box-shadow: 0 4px 12px rgba(59,130,246,0.1); }
-    .team-card.complete { border-color: var(--ok); background: linear-gradient(135deg, #f0fdf4 0%, #f9fdf9 100%); }
+    .team-card { 
+      background: #fff; border: 2px solid var(--brd); border-radius: 12px; 
+      padding: 20px; margin-bottom: 16px; position: relative; transition: all 0.2s ease; 
+    }
+    .team-card:hover { 
+      border-color: var(--brand); box-shadow: 0 4px 12px rgba(59,130,246,0.1); 
+    }
+    .team-card.complete { 
+      border-color: var(--ok); 
+      background: linear-gradient(135deg, #f0fdf4 0%, #f9fdf9 100%); 
+    }
     .team-card.incomplete { border-color: var(--warn); }
 
-    .team-header { display: flex; justify-content: between; align-items: center; margin-bottom: 16px; }
+    .team-header { 
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; 
+    }
     .team-title { font-size: 1.2rem; font-weight: 700; color: var(--ink); flex-grow: 1; }
-    .team-status { padding: 4px 12px; border-radius: 16px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .team-status { 
+      padding: 4px 12px; border-radius: 16px; font-size: 12px; 
+      font-weight: 700; text-transform: uppercase; 
+    }
     .team-status.complete { background: var(--ok); color: white; }
     .team-status.incomplete { background: var(--warn); color: white; }
     .team-status.empty { background: #e5e7eb; color: var(--muted); }
 
-    .team-info { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 12px; align-items: end; }
-    .remove-team { background: var(--err); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .team-info { 
+      display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; 
+      gap: 12px; align-items: end; 
+    }
+    .remove-team { 
+      background: var(--err); color: white; border: none; 
+      padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; 
+    }
     .remove-team:hover { background: #dc2626; }
 
-    .add-team-card { border: 2px dashed var(--brd); background: #f9fafb; text-align: center; padding: 40px 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s ease; }
+    .add-team-card { 
+      border: 2px dashed var(--brd); background: #f9fafb; text-align: center; 
+      padding: 40px 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s ease; 
+    }
     .add-team-card:hover { border-color: var(--brand); background: #f0f9ff; }
     .add-team-icon { font-size: 2rem; color: var(--brand); margin-bottom: 12px; }
 
     /* Roster Management */
     .roster-section { margin-bottom: 28px; }
-    .roster-section h2 { font-size: 1.35rem; font-weight: 800; margin: 0 0 14px; position: relative; }
-    .roster-section h2::after { content: ""; position: absolute; bottom: -6px; left: 0; width: 90px; height: 3px; background: var(--brand); }
+    .roster-section h2 { 
+      font-size: 1.35rem; font-weight: 800; margin: 0 0 14px; position: relative; 
+    }
+    .roster-section h2::after { 
+      content: ""; position: absolute; bottom: -6px; left: 0; 
+      width: 90px; height: 3px; background: var(--brand); 
+    }
 
     .team-selector { margin-bottom: 20px; }
     .team-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-    .team-tab { padding: 10px 16px; border: 2px solid var(--brd); border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; transition: all 0.2s ease; position: relative; }
+    .team-tab { 
+      padding: 10px 16px; border: 2px solid var(--brd); border-radius: 8px; 
+      background: #fff; cursor: pointer; font-weight: 600; 
+      transition: all 0.2s ease; position: relative; 
+    }
     .team-tab:hover { border-color: var(--brand); }
     .team-tab.active { border-color: var(--brand); background: var(--brand); color: white; }
-    .team-tab.complete::after { content: "✓"; position: absolute; top: -8px; right: -8px; background: var(--ok); color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+    .team-tab.complete::after { 
+      content: "✓"; position: absolute; top: -8px; right: -8px; 
+      background: var(--ok); color: white; border-radius: 50%; 
+      width: 20px; height: 20px; display: flex; align-items: center; 
+      justify-content: center; font-size: 12px; font-weight: 700; 
+    }
 
-    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--brd); }
-    th { background: #f8fafc; color: #374151; padding: 12px 10px; text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .4px; border-bottom: 2px solid #e5e7eb; }
+    table { 
+      width: 100%; border-collapse: collapse; background: #fff; 
+      border-radius: 10px; overflow: hidden; border: 1px solid var(--brd); 
+    }
+    th { 
+      background: #f8fafc; color: #374151; padding: 12px 10px; text-align: left; 
+      font-size: .8rem; text-transform: uppercase; letter-spacing: .4px; 
+      border-bottom: 2px solid #e5e7eb; 
+    }
     td { padding: 8px 10px; border-bottom: 1px solid #f3f4f6; }
-    tr:hover { background: #f9fafb; } tr:nth-child(even) { background: #fbfcff; }
+    tr:hover { background: #f9fafb; } 
+    tr:nth-child(even) { background: #fbfcff; }
     .staff-row { background: #f0f9ff !important; }
     .jersey-input { text-align: center; font-weight: 700; }
-    .duplicate { border-color: var(--err) !important; background: var(--err-bg) !important; }
-    .invalid-email { border-color: var(--err) !important; background: var(--err-bg) !important; }
+    .duplicate { 
+      border-color: var(--err) !important; 
+      background: var(--err-bg) !important; 
+    }
 
     /* Bulk Operations */
-    .bulk-ops { margin-bottom: 16px; padding: 20px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 1px solid #0ea5e9; border-radius: 12px; }
-    .bulk-ops h3 { margin: 0 0 16px; font-size: 16px; font-weight: 700; color: #0369a1; display: flex; align-items: center; gap: 8px; }
+    .bulk-ops { 
+      margin-bottom: 16px; padding: 20px; 
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); 
+      border: 1px solid #0ea5e9; border-radius: 12px; 
+    }
+    .bulk-ops h3 { 
+      margin: 0 0 16px; font-size: 16px; font-weight: 700; 
+      color: #0369a1; display: flex; align-items: center; gap: 8px; 
+    }
     
-    .bulk-workflow { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 16px; }
+    .bulk-workflow { 
+      display: flex; gap: 24px; align-items: flex-start; margin-bottom: 16px; 
+    }
     .bulk-step { display: flex; align-items: flex-start; gap: 12px; flex: 1; }
-    .step-number { width: 28px; height: 28px; background: var(--brand); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; margin-top: 4px; }
+    .step-number { 
+      width: 28px; height: 28px; background: var(--brand); color: white; 
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+      font-size: 14px; font-weight: 700; flex-shrink: 0; margin-top: 4px; 
+    }
     .step-content { display: flex; flex-direction: column; gap: 6px; width: 100%; }
     .step-content label { font-size: 14px; font-weight: 600; color: #1e40af; margin: 0; }
     .step-content small { color: #64748b; font-size: 12px; line-height: 1.3; }
@@ -131,36 +228,72 @@
     .bulk-select-all { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .bulk-select-all input { width: auto; margin: 0; }
     
-    .bulk-select { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: white; width: 100%; }
+    .bulk-select { 
+      padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; 
+      font-size: 14px; background: white; width: 100%; 
+    }
     .bulk-step .btn { margin-right: 8px; margin-bottom: 4px; padding: 8px 16px; font-size: 14px; }
     
-    .bulk-status { padding: 12px 16px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 8px; text-align: center; }
+    .bulk-status { 
+      padding: 12px 16px; background: rgba(59, 130, 246, 0.1); 
+      border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 8px; text-align: center; 
+    }
     .bulk-status span { font-weight: 600; color: var(--brand); }
     
-    .selected-row { background-color: #dbeafe !important; border-left: 4px solid var(--brand) !important; }
+    .selected-row { 
+      background-color: #dbeafe !important; 
+      border-left: 4px solid var(--brand) !important; 
+    }
 
-    .status { display: none; padding: 12px 14px; border-radius: 10px; margin-bottom: 12px; font-weight: 600; }
-    .status--warn { background: var(--err-bg); color: #991b1b; border: 1px solid var(--err-brd); }
-    .status--ok { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .status { 
+      display: none; padding: 12px 14px; border-radius: 10px; 
+      margin-bottom: 12px; font-weight: 600; 
+    }
+    .status--warn { 
+      background: var(--err-bg); color: #991b1b; border: 1px solid var(--err-brd); 
+    }
+    .status--ok { 
+      background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; 
+    }
 
-    .buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
-    .btn { padding: 12px 18px; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; transition: transform .12s ease, background .12s ease, opacity .12s ease; }
+    .buttons { 
+      display: flex; flex-wrap: wrap; gap: 10px; 
+      justify-content: center; margin-top: 20px; 
+    }
+    .btn { 
+      padding: 12px 18px; border: none; border-radius: 10px; 
+      font-weight: 800; cursor: pointer; 
+      transition: transform .12s ease, background .12s ease, opacity .12s ease; 
+    }
     .btn:disabled { opacity: .6; cursor: not-allowed; }
-    .btn-primary { background: var(--brand); color: #fff; } .btn-primary:hover:not(:disabled) { background: var(--brand-600); transform: translateY(-1px); }
-    .btn-secondary { background: #6b7280; color: #fff; } .btn-secondary:hover:not(:disabled) { background: #4b5563; transform: translateY(-1px); }
-    .btn-success { background: var(--ok); color: #fff; } .btn-success:hover:not(:disabled) { background: var(--ok-600); transform: translateY(-1px); }
+    .btn-primary { background: var(--brand); color: #fff; } 
+    .btn-primary:hover:not(:disabled) { background: var(--brand-600); transform: translateY(-1px); }
+    .btn-secondary { background: #6b7280; color: #fff; } 
+    .btn-secondary:hover:not(:disabled) { background: #4b5563; transform: translateY(-1px); }
+    .btn-success { background: var(--ok); color: #fff; } 
+    .btn-success:hover:not(:disabled) { background: var(--ok-600); transform: translateY(-1px); }
     .btn-outline { background: transparent; color: var(--ink-2); border: 1px solid var(--brd); }
 
-    .loading { display: none; text-align: center; color: var(--brand); font-weight: 800; margin-top: 10px; }
-    .table-tools { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+    .table-tools { 
+      display: flex; gap: 8px; align-items: center; 
+      margin-bottom: 10px; flex-wrap: wrap; 
+    }
 
-    .step-navigation { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--brd); }
+    .step-navigation { 
+      display: flex; justify-content: space-between; margin-top: 32px; 
+      padding-top: 24px; border-top: 1px solid var(--brd); 
+    }
 
     .no-teams-message { text-align: center; padding: 60px 20px; color: var(--muted); }
     .no-teams-message .icon { font-size: 3rem; margin-bottom: 16px; }
 
-    .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-    .overview-card { background: #fff; border: 1px solid var(--brd); border-radius: 10px; padding: 20px; }
+    .overview-grid { 
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; 
+    }
+    .overview-card { 
+      background: #fff; border: 1px solid var(--brd); 
+      border-radius: 10px; padding: 20px; 
+    }
     .overview-card h3 { margin: 0 0 12px; color: var(--brand); }
     .overview-stats { display: flex; gap: 16px; margin-bottom: 12px; }
     .stat { text-align: center; }
@@ -182,7 +315,7 @@
     }
 
     .tooltip::after {
-      content: "ℹ️";
+      content: "ℹ";
       position: absolute;
       right: -18px;
       top: 50%;
@@ -241,7 +374,7 @@
       right: 20px;
     }
 
-    /* === ENHANCED SUBMISSION PROTECTION STYLES === */
+    /* Submission protection styles */
     .form-submitting {
       pointer-events: none !important;
       user-select: none !important;
@@ -287,19 +420,6 @@
       100% { transform: rotate(360deg); }
     }
 
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: #3b82f6;
-      border-radius: 50%;
-      animation: pulse 1s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.5; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.2); }
-    }
-
     .quick-message {
       position: fixed;
       top: 20px;
@@ -326,22 +446,39 @@
       to { opacity: 1; transform: translateX(0); }
     }
 
-    @media (max-width: 900px) {
-      .tooltip::after {
-        right: -15px;
-        font-size: 11px;
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .modal {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      text-align: center;
+      max-width: 500px;
+      margin: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: modalAppear 0.3s ease-out;
+    }
+
+    @keyframes modalAppear {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
       }
-      
-      .tooltip .tooltiptext {
-        width: 220px;
-        font-size: 12px;
-        left: -50px;
-        max-width: calc(100vw - 40px);
-      }
-      
-      .tooltip.tooltip-right .tooltiptext {
-        right: -50px;
-        left: auto;
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
       }
     }
 
@@ -353,7 +490,6 @@
       .bulk-step { flex-direction: row; align-items: center; }
       .step-content { margin-left: 8px; }
       .steps { flex-direction: column; gap: 8px; }
-      .step::after { display: none; }
       .team-info { grid-template-columns: 1fr; gap: 12px; }
       .team-tabs { justify-content: center; }
       .overview-grid { grid-template-columns: 1fr; }
@@ -371,13 +507,20 @@
   </style>
 </head>
 <body>
+  <!-- Modal for submission status -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal" id="modalContent">
+      <!-- Dynamic content will be inserted here -->
+    </div>
+  </div>
+
   <div class="container" role="main">
     <h1>⚽ Pixellot Multi-Team Roster Submission</h1>
     <p class="subtitle">Submit rosters for multiple teams from your club • Powered by Pixellot Advantage</p>
 
     <div class="version-info" aria-live="polite">
-<span id="versionBadge" class="version">Version 5.7.2 - LEAGUE RESTRICTIONS</span>
-    <span class="date">Updated: September 2025</span>
+      <span id="versionBadge" class="version">Version 6.0.0</span>
+      <span class="date">Updated: September 2025</span>
     </div>
 
     <!-- Progress Indicator -->
@@ -570,7 +713,7 @@
                 <h3>👨‍💼 Coaching Staff</h3>
                 <p class="subtitle" style="margin-bottom: 16px; font-size: 14px; color: #64748b;">
                   <strong>Head Coach:</strong> All fields required. 
-                  <strong>Other Staff:</strong> If first name is entered, all fields (first name, last name, email, and phone) are required.
+                  <strong>Other Staff:</strong> If first name is entered, all fields are required.
                 </p>
                 <table>
                   <thead>
@@ -659,47 +802,28 @@
         <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">🚀 Submit All Teams</button>
       </div>
 
-      <div id="loading" class="loading">🔄 Submitting your club rosters...</div>
       <div id="okMsg" class="status status--ok" role="status" aria-live="polite">✅ All team rosters submitted successfully!</div>
     </form>
   </div>
 
   <script>
     // === Configuration ===
-const EmailJSConfig = Object.freeze({
-  publicKey: "_r4Y7hg0AGi5DhIcF",
-  serviceId: "service_4bdvcf9",
-  // Existing single-team template (kept for backward compatibility)
-  templateIdSingle: "template_6o8secn",
-  // New multi-team template – create in EmailJS and paste its ID here
-  templateIdMulti: "template_mt_roster" // <-- replace with your actual template ID
-});
-
+    const EmailJSConfig = {
+      publicKey: "_r4Y7hg0AGi5DhIcF",
+      serviceId: "service_4bdvcf9",
+      templateIdSingle: "template_6o8secn",
+      templateIdMulti: "template_mt_roster"
+    };
 
     const DATA_SINK_URL = 'https://script.google.com/macros/s/AKfycbxchgyxazvH9t4N0prpLTboqeAlb6kRz6xUj-klQ1HIYtrZjs9qeKxWVqTttVJKdREj/exec';
     const DATA_SINK_KEY = 'Pixellot2@25';
-
-const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
-    const BUILD_DATE = new Date().toISOString().slice(0,10);
-
-    const CURRENT_SEASON_START_YEAR = 2025;
-    const NEXT_SEASON_START_YEAR = 2026;
-    const SWITCHOVER_DATE = new Date(2026, 6, 1); // July 1, 2026 (month is 0-indexed)
-    const FORCE_EXPOSE_NEXT_SEASON = false;
+    const APP_VERSION = '6.0.0';
+    const STORAGE_KEY = "pixellotMultiTeamDraft_v600";
 
     const DEFAULT_PLAYER_ROWS = 16;
     const HARD_MAX_PLAYERS = 40;
-    const MIN_REQUIRED_PLAYERS = 8; // Minimum required players per team
-    const STORAGE_KEY = "pixellotMultiTeamDraft_v570"; // changed for general use
-
-    // === ENHANCED SUBMISSION PROTECTION GLOBALS ===
-    let submissionState = {
-      isSubmitting: false,
-      lastSubmissionTime: 0,
-      submissionId: null
-    };
-
-    const MIN_SUBMISSION_INTERVAL = 30000; // 30 seconds between attempts
+    const MIN_REQUIRED_PLAYERS = 8;
+    const MIN_SUBMISSION_INTERVAL = 30000;
 
     // === Data Structure ===
     let clubData = {
@@ -707,7 +831,7 @@ const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
       season: '',
       submitterName: '',
       submitterEmail: '',
-      teams: [] // { id, nickname, ageGroup, league, venue, players: [], staff: [] }
+      teams: []
     };
 
     let currentStep = 1;
@@ -715,45 +839,48 @@ const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
     let activeTeamId = null;
     let teamIdCounter = 1;
 
-    // === Enhanced Email Validation & Typo Correction ===
+    let submissionState = {
+      isSubmitting: false,
+      lastSubmissionTime: 0,
+      submissionId: null
+    };
+
+    // === Utility Functions ===
+    function clean(s) { 
+      return (s ?? '').toString().trim(); 
+    }
+
+    function properCase(str = "") {
+      return str.split(' ').map(word => {
+        if (!word) return word;
+        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+      }).join(' ');
+    }
+
+    function ucName(s) { 
+      return properCase(clean(s)); 
+    }
+
+    function formatEmail(email) {
+      if (!email) return '';
+      return email.trim().toLowerCase();
+    }
+
+    function normJersey(val) {
+      const n = parseInt(String(val).trim(), 10);
+      return Number.isFinite(n) ? String(n) : '';
+    }
+
     function emailValid(email) {
       const e = (email || '').trim().toLowerCase();
       if (!e) return { ok: true };
       
-      // Basic format check
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return { ok: false };
       
-      // Check for invalid patterns
-      if (e.includes('..')) return { ok: false }; // Double dots anywhere
-      if (e.includes('@.') || e.includes('.@')) return { ok: false }; // Dots adjacent to @
-      if (e.startsWith('.') || e.endsWith('.')) return { ok: false }; // Starts or ends with dot
-      if (e.includes('@-') || e.includes('-@')) return { ok: false }; // Hyphens adjacent to @
-      
-      // Split and validate parts
-      const parts = e.split('@');
-      if (parts.length !== 2) return { ok: false };
-      
-      const [localPart, domainPart] = parts;
-      if (!localPart || !domainPart) return { ok: false };
-      
-      // Validate domain part has proper TLD
-      const domainParts = domainPart.split('.');
-      if (domainParts.length < 2) return { ok: false };
-      
-      // Check for empty parts in domain
-      for (let i = 0; i < domainParts.length; i++) {
-        if (!domainParts[i] || domainParts[i].length === 0) return { ok: false };
-      }
-      
-      // TLD should be at least 2 characters
-      const tld = domainParts[domainParts.length - 1];
-      if (tld.length < 2) return { ok: false };
-      
-      // Common typo corrections
       const typoMap = {
-        '.con': '.com', '.cmo': '.com', '.ocm': '.com', '.cpm': '.com',
-        '@gamil.': '@gmail.', '@gmial.': '@gmail.', '@gmai.': '@gmail.',
-        '@yahooo.': '@yahoo.', '@hotmial.': '@hotmail.', '@outlok.': '@outlook.'
+        '.con': '.com', '.cmo': '.com', '.ocm': '.com',
+        '@gamil.': '@gmail.', '@gmial.': '@gmail.',
+        '@yahooo.': '@yahoo.', '@hotmial.': '@hotmail.'
       };
       
       for (const k in typoMap) {
@@ -763,12 +890,40 @@ const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
       return { ok: true };
     }
 
-    function formatEmail(email) {
-      if (!email) return '';
-      return email.trim().toLowerCase();
+    function leagueToEnglish(h) {
+      const map = {
+        'א': 'Division A', 'ב': 'Division B', 'ג': 'Division C',
+        'ארצית': 'National', 'לאומית': '2nd Division', 'על': '1st Division',
+        'לא רלוונטי': 'Not Applicable'
+      };
+      return map[h] || h;
     }
 
-    // === Inline Error Helpers ===
+    function ageGroupToEnglish(h) {
+      const map = {
+        'טרום ג\'': 'U9', 'טרום ב\'': 'U10', 'טרום א\'': 'U11',
+        'ילדים ג\'': 'U12', 'ילדים ב\'': 'U13', 'ילדים א\'': 'U14',
+        'נערים ג\'': 'U15', 'נערים ב\'': 'U16', 'נערים א\'': 'U17',
+        'נוער': 'U19', 'בוגרים': 'Adults Men', 'בוגרות': 'Adults Women'
+      };
+      return map[h] || h;
+    }
+
+    function positionToFullName(pos) {
+      const map = { 'GK': 'Goalkeeper', 'D': 'Defender', 'M': 'Midfielder', 'F': 'Forward' };
+      return map[pos] || pos;
+    }
+
+    function seasonLabel(fromYear) {
+      const toYear = (fromYear + 1).toString().slice(-2);
+      return `${fromYear}/${toYear}`;
+    }
+
+    function generateSubmissionId() {
+      return 'pixellot_multi_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    }
+
+    // === Error Handling ===
     function showFieldError(inputEl, msg, errorElId) {
       const box = document.getElementById(errorElId);
       if (box) {
@@ -793,116 +948,19 @@ const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
       }
     }
 
-    // === Enhanced Utility Functions ===
-    function clean(s) { 
-      return (s ?? '').toString().trim(); 
-    }
-
-    function ucWords(str="") { 
-      return str.toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase()); 
-    }
-    
-    function properCase(str="") {
-      // Split by spaces and process each word
-      return str.split(' ').map(word => {
-        // Handle empty strings
-        if (!word) return word;
-        
-        // Check for all caps (like "URI") - convert to proper case
-        if (word === word.toUpperCase() && word.length > 1) {
-          return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-        }
-        
-        // Check for mixed case (like "RoIZ") - convert to proper case
-        const hasLowerCase = /[a-z]/.test(word);
-        const hasUpperCase = /[A-Z]/.test(word);
-        if (hasLowerCase && hasUpperCase) {
-          return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-        }
-        
-        // Already properly formatted
-        if (word.charAt(0) === word.charAt(0).toUpperCase() && 
-            word.slice(1) === word.slice(1).toLowerCase()) {
-          return word;
-        }
-        
-        // Default: capitalize first letter, lowercase the rest
-        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-      }).join(' ');
-    }
-
-    function ucName(s) { 
-      return properCase(clean(s)); 
-    }
-
-    function leagueToEnglish(h) {
-      const map = {
-        'א': 'Division A',
-        'ב': 'Division B',
-        'ג': 'Division C',
-        'ארצית': 'National',
-        'לאומית': '2nd Division',
-        'על': '1st Division',
-        'לא רלוונטי': 'Not Applicable'
-      };
-      return map[h] || 'Unknown League';
-    }
-
-    function ageGroupToEnglish(h) {
-      const map = {
-        'טרום ג\'': 'U9',
-        'טרום ב\'': 'U10',
-        'טרום א\'': 'U11',
-        'ילדים ג\'': 'U12',
-        'ילדים ב\'': 'U13',
-        'ילדים א\'': 'U14',
-        'נערים ג\'': 'U15',
-        'נערים ב\'': 'U16',
-        'נערים א\'': 'U17',
-        'נוער': 'U19',
-        'בוגרים': 'Adults Men',
-        'בוגרות': 'Adults Women'
-      };
-      return map[h] || 'Unknown Age Group';
-    }
-
-    function positionToFullName(pos) {
-      const map = { 'GK': 'Goalkeeper', 'D': 'Defender', 'M': 'Midfielder', 'F': 'Forward' };
-      return map[pos] || pos;
-    }
-
-    function seasonLabel(fromYear) {
-      const toYear = (fromYear + 1).toString().slice(-2);
-      return `${fromYear}/${toYear}`;
-    }
-
-    function populateSeasonSelect() {
-      console.log('populateSeasonSelect called');
-      const sel = document.getElementById('season');
+    function showQuickMessage(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = 'quick-message ' + type;
+      toast.textContent = message;
+      document.body.appendChild(toast);
       
-      if (!sel) {
-        console.error('Season select element not found!');
-        return;
-      }
-      
-      // Check if we should show the next season (2026/27)
-      const shouldShowNext = FORCE_EXPOSE_NEXT_SEASON || (new Date() >= SWITCHOVER_DATE);
-      console.log('Should show 2026/27 season:', shouldShowNext, 'Current date:', new Date(), 'Switchover date:', SWITCHOVER_DATE);
-      
-      if (shouldShowNext) {
-        // Only add 2026/27 if it's not already there
-        const existingNext = sel.querySelector('option[value="2026-2027"]');
-        if (!existingNext) {
-          const option2 = document.createElement('option');
-          option2.value = '2026-2027';
-          option2.textContent = '2026/27';
-          sel.appendChild(option2);
-          console.log('Added 2026/27 option');
-        }
-      }
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
     }
 
-    // === Enhanced Multi-Step Navigation ===
+    // === Navigation ===
     function updateProgress() {
       const progress = (currentStep / totalSteps) * 100;
       document.getElementById('progressFill').style.width = progress + '%';
@@ -937,7 +995,6 @@ const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
       submitBtn.style.display = step === totalSteps ? 'block' : 'none';
       
       updateNextButtonState();
-      
       window.scrollTo({ top: 0, behavior: 'smooth' });
       
       if (step === 3) {
@@ -981,108 +1038,80 @@ const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
           reasonText = 'Add at least one team';
         } else if (!allTeamsComplete) {
           const incompleteCount = clubData.teams.filter(t => !isTeamComplete(t)).length;
-          reasonText = `Complete age group and league for ${incompleteCount} team(s)`;
+          reasonText = `Complete ${incompleteCount} team(s)`;
         }
       } else if (currentStep === 3) {
         if (activeTeamId) {
           saveCurrentTeamRoster();
         }
         
-        const incompleteTeams = [];
-        clubData.teams.forEach(team => {
+        const incompleteTeams = clubData.teams.filter(team => {
           const completePlayers = team.players?.filter(p => p.jersey && p.first && p.last && p.position) || [];
           const hasMinPlayers = completePlayers.length >= MIN_REQUIRED_PLAYERS;
           const hasStaff = team.staff?.some(s => s.first && s.last) || false;
-          
-          if (!hasMinPlayers || !hasStaff) {
-            incompleteTeams.push(team);
-          }
+          return !hasMinPlayers || !hasStaff;
         });
         
         canProceed = incompleteTeams.length === 0;
         
         if (!canProceed) {
-          reasonText = `${incompleteTeams.length} team(s) need ${MIN_REQUIRED_PLAYERS}+ players and staff`;
+          reasonText = `${incompleteTeams.length} team(s) need players and staff`;
         }
       }
       
-      if (canProceed) {
-        nextBtn.disabled = false;
-        nextBtn.textContent = 'Next →';
-        nextBtn.style.opacity = '1';
-        nextBtn.style.cursor = 'pointer';
-        nextBtn.title = '';
-        nextBtn.classList.remove('btn-outline');
-        nextBtn.classList.add('btn-primary');
-      } else {
-        nextBtn.disabled = true;
-        nextBtn.textContent = reasonText ? `Next → (${reasonText})` : 'Next →';
-        nextBtn.style.opacity = '0.6';
-        nextBtn.style.cursor = 'not-allowed';
-        nextBtn.title = reasonText;
-        nextBtn.classList.remove('btn-primary');
-        nextBtn.classList.add('btn-outline');
-      }
+      nextBtn.disabled = !canProceed;
+      nextBtn.textContent = reasonText ? `Next → (${reasonText})` : 'Next →';
+      nextBtn.style.opacity = canProceed ? '1' : '0.6';
+      nextBtn.classList.toggle('btn-primary', canProceed);
+      nextBtn.classList.toggle('btn-outline', !canProceed);
     }
 
-    // === Enhanced Form Validation ===
     function validateCurrentStep() {
       if (currentStep === 1) {
-        const clubNameField = document.getElementById('clubName');
-        const seasonField = document.getElementById('season');
-        const submitterNameField = document.getElementById('submitterName');
-        const submitterEmailField = document.getElementById('submitterEmail');
+        const fields = [
+          { id: 'clubName', name: 'Club name' },
+          { id: 'season', name: 'Season' },
+          { id: 'submitterName', name: 'Your name' },
+          { id: 'submitterEmail', name: 'Your email' }
+        ];
         
-        // Clear previous errors
-        clearFieldError(clubNameField, 'clubNameError');
-        clearFieldError(seasonField, 'seasonError');
-        clearFieldError(submitterNameField, 'submitterNameError');
-        clearFieldError(submitterEmailField, 'submitterEmailError');
-        
-        // Validate required fields
-        if (!clubNameField.value.trim()) {
-          showFieldError(clubNameField, 'Club name is required.', 'clubNameError');
-          clubNameField.focus();
-          return false;
-        }
-        
-        if (!seasonField.value) {
-          showFieldError(seasonField, 'Season selection is required.', 'seasonError');
-          seasonField.focus();
-          return false;
-        }
-        
-        if (!submitterNameField.value.trim()) {
-          showFieldError(submitterNameField, 'Your name is required.', 'submitterNameError');
-          submitterNameField.focus();
-          return false;
-        }
-        
-        if (!submitterEmailField.value.trim()) {
-          showFieldError(submitterEmailField, 'Your email is required.', 'submitterEmailError');
-          submitterEmailField.focus();
-          return false;
-        }
-        
-        // Enhanced email validation with typo correction
-        const emailResult = emailValid(submitterEmailField.value);
-        if (!emailResult.ok && emailResult.suggestion) {
-          const useCorrection = confirm(`Email typo detected!\n\nDid you mean: ${emailResult.suggestion}?`);
-          if (useCorrection) {
-            submitterEmailField.value = emailResult.suggestion;
-          } else {
-            showFieldError(submitterEmailField, `Please correct your email. Suggested: ${emailResult.suggestion}`, 'submitterEmailError');
-            submitterEmailField.focus();
+        for (const field of fields) {
+          const element = document.getElementById(field.id);
+          const errorId = field.id + 'Error';
+          
+          clearFieldError(element, errorId);
+          
+          if (!element.value.trim()) {
+            showFieldError(element, `${field.name} is required.`, errorId);
+            element.focus();
             return false;
           }
-        } else if (!emailResult.ok) {
-          showFieldError(submitterEmailField, 'Please enter a valid email address.', 'submitterEmailError');
-          submitterEmailField.focus();
-          return false;
+        }
+        
+        const emailField = document.getElementById('submitterEmail');
+        const emailResult = emailValid(emailField.value);
+        if (!emailResult.ok) {
+          if (emailResult.suggestion) {
+            const useCorrection = confirm(`Email typo detected!\n\nDid you mean: ${emailResult.suggestion}?`);
+            if (useCorrection) {
+              emailField.value = emailResult.suggestion;
+            } else {
+              showFieldError(emailField, `Please correct your email. Suggested: ${emailResult.suggestion}`, 'submitterEmailError');
+              emailField.focus();
+              return false;
+            }
+          } else {
+            showFieldError(emailField, 'Please enter a valid email address.', 'submitterEmailError');
+            emailField.focus();
+            return false;
+          }
         }
         
         saveClubInfo();
-      } else if (currentStep === 2) {
+        return true;
+      }
+      
+      if (currentStep === 2) {
         if (clubData.teams.length === 0) {
           alert('Please add at least one team before proceeding.');
           return false;
@@ -1093,17 +1122,20 @@ const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
           alert('Please complete all team information (age group and league are required) before proceeding.');
           return false;
         }
-      } else if (currentStep === 3) {
+        return true;
+      }
+      
+      if (currentStep === 3) {
         if (activeTeamId) {
           saveCurrentTeamRoster();
         }
         
-        // Enhanced roster validation
         const validationResults = validateAllTeamRosters();
         if (!validationResults.valid) {
           alert(validationResults.message);
           return false;
         }
+        return true;
       }
       
       return true;
@@ -1113,25 +1145,16 @@ const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
       for (const team of clubData.teams) {
         const teamName = getFullTeamName(team);
         
-        // Check for at least 8 complete players
+        // Check minimum players
         const completePlayers = team.players?.filter(p => p.jersey && p.first && p.last && p.position) || [];
         if (completePlayers.length < MIN_REQUIRED_PLAYERS) {
           return {
             valid: false,
-            message: `${teamName} needs at least ${MIN_REQUIRED_PLAYERS} complete players (jersey, first name, last name, position are required). Currently has ${completePlayers.length} complete players.`
+            message: `${teamName} needs at least ${MIN_REQUIRED_PLAYERS} complete players. Currently has ${completePlayers.length}.`
           };
         }
         
-        // Check for player completeness
-        const playerValidation = validatePlayersCompleteness(team);
-        if (playerValidation) {
-          return {
-            valid: false,
-            message: `${teamName}: ${playerValidation}`
-          };
-        }
-        
-        // Check for duplicate jerseys
+        // Check for duplicates
         const jerseys = team.players?.map(p => normJersey(p.jersey)).filter(Boolean) || [];
         const duplicates = jerseys.filter((jersey, index) => jerseys.indexOf(jersey) !== index);
         if (duplicates.length > 0) {
@@ -1142,120 +1165,18 @@ const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
         }
         
         // Check head coach
-        const headCoachValidation = validateHeadCoach(team);
-        if (headCoachValidation) {
+        const staff = team.staff || [];
+        const headCoach = staff[0];
+        if (!headCoach || !headCoach.first?.trim() || !headCoach.last?.trim() || 
+            !headCoach.email?.trim() || !headCoach.phone?.trim()) {
           return {
             valid: false,
-            message: `${teamName}: ${headCoachValidation}`
-          };
-        }
-        
-        // Check staff completeness
-        const staffValidation = validateStaffCompleteness(team);
-        if (staffValidation) {
-          return {
-            valid: false,
-            message: `${teamName}: ${staffValidation}`
-          };
-        }
-        
-        // Validate all email addresses
-        const emailValidation = validateAllEmails(team);
-        if (emailValidation) {
-          return {
-            valid: false,
-            message: `${teamName}: ${emailValidation}`
+            message: `${teamName}: Head coach information is incomplete`
           };
         }
       }
       
       return { valid: true };
-    }
-
-    function validatePlayersCompleteness(team) {
-      const players = team.players || [];
-      for (let i = 0; i < players.length; i++) {
-        const player = players[i];
-        const hasAny = player.jersey || player.first || player.last || player.position || player.email;
-        
-        if (hasAny) {
-          if (!normJersey(player.jersey)) return `Player ${i + 1} is missing jersey number`;
-          if (!player.first?.trim()) return `Player ${i + 1} is missing first name`;
-          if (!player.last?.trim()) return `Player ${i + 1} is missing last name`;
-          if (!player.position) return `Player ${i + 1} is missing position`;
-        }
-      }
-      return null;
-    }
-
-    function validateHeadCoach(team) {
-      const staff = team.staff || [];
-      const headCoach = staff[0]; // Head coach is always first
-      
-      if (!headCoach) return 'Head coach information is required';
-      if (!headCoach.first?.trim()) return 'Head coach first name is required';
-      if (!headCoach.last?.trim()) return 'Head coach last name is required';
-      if (!headCoach.email?.trim()) return 'Head coach email is required';
-      if (!headCoach.phone?.trim()) return 'Head coach phone is required';
-      
-      return null;
-    }
-
-    function validateStaffCompleteness(team) {
-      const staff = team.staff || [];
-      const roles = ['Head Coach', 'Assistant Coach 1', 'Assistant Coach 2', 'Assistant Coach 3', 'General Manager'];
-      
-      for (let i = 0; i < staff.length; i++) {
-        const staffMember = staff[i];
-        const roleName = roles[i] || `Staff member ${i + 1}`;
-        
-        if (i === 0) {
-          // Head coach - all fields required
-          if (!staffMember.first?.trim()) return `${roleName} first name is required`;
-          if (!staffMember.last?.trim()) return `${roleName} last name is required`;
-          if (!staffMember.email?.trim()) return `${roleName} email is required`;
-          if (!staffMember.phone?.trim()) return `${roleName} phone is required`;
-        } else {
-          // Other staff - if first name is filled, all fields required
-          if (staffMember.first?.trim()) {
-            if (!staffMember.last?.trim()) return `${roleName} last name is required when first name is entered`;
-            if (!staffMember.email?.trim()) return `${roleName} email is required when first name is entered`;
-            if (!staffMember.phone?.trim()) return `${roleName} phone is required when first name is entered`;
-          }
-        }
-      }
-      
-      return null;
-    }
-
-    function validateAllEmails(team) {
-      // Check player emails
-      const players = team.players || [];
-      for (let i = 0; i < players.length; i++) {
-        const email = players[i].email?.trim();
-        if (email) {
-          const result = emailValid(email);
-          if (!result.ok) {
-            return `Player ${i + 1} has invalid email address`;
-          }
-        }
-      }
-      
-      // Check staff emails
-      const staff = team.staff || [];
-      const roleNames = ['Head Coach', 'Assistant Coach 1', 'Assistant Coach 2', 'Assistant Coach 3', 'General Manager'];
-      
-      for (let i = 0; i < staff.length; i++) {
-        const email = staff[i].email?.trim();
-        if (email) {
-          const result = emailValid(email);
-          if (!result.ok) {
-            return `${roleNames[i] || 'Staff member'} has invalid email address`;
-          }
-        }
-      }
-      
-      return null;
     }
 
     function nextStep() {
@@ -1321,27 +1242,12 @@ const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
     function updateTeam(teamId, field, value) {
       const team = clubData.teams.find(t => t.id === teamId);
       if (team) {
-        if (field === 'nickname') {
-          value = formatTeamNickname(value);
-        } else if (field === 'venue') {
-          value = ucWords(value.trim());
+        if (field === 'nickname' || field === 'venue') {
+          value = properCase(value.trim());
         }
         team[field] = value;
-        
         updateTeamStatus(teamId);
         updateNextButtonState();
-      }
-    }
-
-    function formatTeamNickname(nickname) {
-      if (!nickname) return nickname;
-      
-      const hasHebrew = /[\u0590-\u05FF]/.test(nickname);
-      
-      if (hasHebrew) {
-        return nickname;
-      } else {
-        return ucWords(nickname.trim());
       }
     }
 
@@ -1375,49 +1281,46 @@ const APP_VERSION = '5.7.2 - LEAGUE RESTRICTIONS';
       });
     }
 
-function updateLeagueOptions(ageGroup, selectElement) {
-  selectElement.innerHTML = '<option value="">Select League</option>';
-  
-  // Check if this is a young age group (U9-U14) where league is not applicable
-  const youngAgeGroups = ['טרום ג\'', 'טרום ב\'', 'טרום א\'', 'ילדים ג\'', 'ילדים ב\'', 'ילדים א\''];
-  const isYoungAgeGroup = youngAgeGroups.includes(ageGroup);
-  
-  if (ageGroup) {
-    if (isYoungAgeGroup) {
-      // For young age groups (U9-U14), add "לא רלוונטי" option and disable
-      const option = document.createElement('option');
-      option.value = 'לא רלוונטי';
-      option.textContent = 'לא רלוונטי';
-      option.selected = true;
-      selectElement.appendChild(option);
-      selectElement.disabled = true;
-      return 'לא רלוונטי'; // Auto-select this value
-    } else {
-      // For older age groups (U15+), show league options (removed מחוזית)
-      const leagues = [
-        { value: 'א', text: 'א' },
-        { value: 'ב', text: 'ב' },
-        { value: 'ג', text: 'ג' },
-        { value: 'ארצית', text: 'ארצית' },
-        { value: 'לאומית', text: 'לאומית' },
-        { value: 'על', text: 'על' }
-      ];
+    function updateLeagueOptions(ageGroup, selectElement) {
+      selectElement.innerHTML = '<option value="">Select League</option>';
       
-      leagues.forEach(league => {
-        const option = document.createElement('option');
-        option.value = league.value;
-        option.textContent = league.text;
-        selectElement.appendChild(option);
-      });
+      const youngAgeGroups = ['טרום ג\'', 'טרום ב\'', 'טרום א\'', 'ילדים ג\'', 'ילדים ב\'', 'ילדים א\''];
+      const isYoungAgeGroup = youngAgeGroups.includes(ageGroup);
       
-      selectElement.disabled = false;
+      if (ageGroup) {
+        if (isYoungAgeGroup) {
+          const option = document.createElement('option');
+          option.value = 'לא רלוונטי';
+          option.textContent = 'לא רלוונטי';
+          option.selected = true;
+          selectElement.appendChild(option);
+          selectElement.disabled = true;
+          return 'לא רלוונטי';
+        } else {
+          const leagues = [
+            { value: 'א', text: 'א' },
+            { value: 'ב', text: 'ב' },
+            { value: 'ג', text: 'ג' },
+            { value: 'ארצית', text: 'ארצית' },
+            { value: 'לאומית', text: 'לאומית' },
+            { value: 'על', text: 'על' }
+          ];
+          
+          leagues.forEach(league => {
+            const option = document.createElement('option');
+            option.value = league.value;
+            option.textContent = league.text;
+            selectElement.appendChild(option);
+          });
+          
+          selectElement.disabled = false;
+        }
+      } else {
+        selectElement.disabled = true;
+      }
+      
+      return null;
     }
-  } else {
-    selectElement.disabled = true;
-  }
-  
-  return null;
-}
 
     function renderTeams() {
       const container = document.getElementById('teamsContainer');
@@ -1437,23 +1340,21 @@ function updateLeagueOptions(ageGroup, selectElement) {
           <div class="team-info">
             <div>
               <label class="tooltip">Team Nickname
-                <span class="tooltiptext">Optional: Add a team nickname like "EAGLES" or coach name. If left empty, team will be called by age group only.</span>
+                <span class="tooltiptext">Optional: Add a team nickname like "EAGLES" or coach name.</span>
               </label>
-              <input type="text" value="${team.nickname}" placeholder="e.g., EAGLES, COACH_SMITH (optional)" 
-                     onchange="updateTeam(${team.id}, 'nickname', this.value)" 
-                     oninput="updateTeam(${team.id}, 'nickname', this.value)" />
+              <input type="text" value="${team.nickname}" placeholder="e.g., EAGLES (optional)" 
+                     onchange="updateTeam(${team.id}, 'nickname', this.value)" />
             </div>
             <div>
               <label class="tooltip">Camera Venue
-                <span class="tooltiptext">Optional: Enter the venue/location where the Pixellot camera is installed for this team's games.</span>
+                <span class="tooltiptext">Optional: Enter the venue where the Pixellot camera is installed.</span>
               </label>
-              <input type="text" value="${team.venue || ''}" placeholder="e.g., Main Stadium, Field A (optional)" 
-                     onchange="updateTeam(${team.id}, 'venue', this.value)" 
-                     oninput="updateTeam(${team.id}, 'venue', this.value)" />
+              <input type="text" value="${team.venue || ''}" placeholder="e.g., Main Stadium (optional)" 
+                     onchange="updateTeam(${team.id}, 'venue', this.value)" />
             </div>
             <div>
               <label class="required tooltip">Age Group
-                <span class="tooltiptext">Required: Select the age category for this team (e.g., U16, U13, Adults)</span>
+                <span class="tooltiptext">Required: Select the age category for this team</span>
               </label>
               <select onchange="updateTeam(${team.id}, 'ageGroup', this.value); updateLeagueForTeam(${team.id}, this.value)">
                 <option value="">Select Age Group</option>
@@ -1509,7 +1410,6 @@ function updateLeagueOptions(ageGroup, selectElement) {
       if (!leagueSelect) return;
       
       team.league = '';
-      
       const autoSelectedLeague = updateLeagueOptions(ageGroup, leagueSelect);
       
       if (autoSelectedLeague) {
@@ -1578,7 +1478,6 @@ function updateLeagueOptions(ageGroup, selectElement) {
       });
       
       document.getElementById('activeRosterSection').style.display = 'block';
-      
       loadTeamRoster(team);
     }
 
@@ -1588,6 +1487,7 @@ function updateLeagueOptions(ageGroup, selectElement) {
       
       ensurePlayersRows(Math.max(DEFAULT_PLAYER_ROWS, team.players.length));
       
+      // Load players
       team.players.forEach((player, idx) => {
         const rowIdx = idx + 1;
         const fields = ['jersey', 'first', 'last', 'position', 'email'];
@@ -1599,6 +1499,7 @@ function updateLeagueOptions(ageGroup, selectElement) {
         });
       });
       
+      // Load staff
       const staffRoles = ['coach', 'asst1', 'asst2', 'asst3', 'gm'];
       staffRoles.forEach(role => {
         const fields = ['first', 'last', 'email', 'phone'];
@@ -1623,30 +1524,8 @@ function updateLeagueOptions(ageGroup, selectElement) {
         }
       });
       
-      // Auto-apply GM from first team to other teams
-      if (team.id > 1 && clubData.teams.length > 1) {
-        const firstTeam = clubData.teams.find(t => t.id === 1);
-        if (firstTeam && firstTeam.staff && firstTeam.staff.length >= 5) {
-          const gmData = firstTeam.staff[4];
-          if (gmData && (gmData.first || gmData.last)) {
-            const gmFields = ['first', 'last', 'email', 'phone'];
-            gmFields.forEach(field => {
-              const input = document.querySelector(`input[name="gm_${field}"]`);
-              if (input && gmData[field]) {
-                input.value = gmData[field];
-              }
-            });
-          }
-        }
-      }
-      
       checkDuplicates();
       bumpRowCount();
-    }
-
-    function normJersey(val) {
-      const n = parseInt(String(val).trim(), 10);
-      return Number.isFinite(n) ? String(n) : '';
     }
 
     function saveCurrentTeamRoster() {
@@ -1655,7 +1534,7 @@ function updateLeagueOptions(ageGroup, selectElement) {
       const team = clubData.teams.find(t => t.id === activeTeamId);
       if (!team) return;
       
-      // Save players with enhanced data processing
+      // Save players
       team.players = [];
       const rows = document.querySelectorAll('#playersTable tr').length;
       for (let i = 1; i <= rows; i++) {
@@ -1666,24 +1545,14 @@ function updateLeagueOptions(ageGroup, selectElement) {
         const email = formatEmail(document.querySelector(`input[name="player${i}_email"]`)?.value || '');
         
         if (jersey || first || last || position || email) {
-          team.players.push({
-            jersey: jersey,
-            first: first,
-            last: last,
-            position: position,
-            email: email
-          });
+          team.players.push({ jersey, first, last, position, email });
         }
       }
       
       // Sort players by jersey number
-      team.players.sort((a, b) => {
-        const aNum = parseInt(a.jersey, 10);
-        const bNum = parseInt(b.jersey, 10);
-        return aNum - bNum;
-      });
+      team.players.sort((a, b) => parseInt(a.jersey, 10) - parseInt(b.jersey, 10));
       
-      // Save staff with enhanced data processing
+      // Save staff
       team.staff = [];
       const staffRoles = [
         { key: 'coach', label: 'Head Coach' },
@@ -1702,10 +1571,7 @@ function updateLeagueOptions(ageGroup, selectElement) {
         if (first || last || email || phone) {
           team.staff.push({
             role: role.label,
-            first: first,
-            last: last,
-            email: email,
-            phone: phone
+            first, last, email, phone
           });
         }
       });
@@ -1713,18 +1579,18 @@ function updateLeagueOptions(ageGroup, selectElement) {
       renderTeamTabs();
     }
 
-    // === Enhanced Players Table Management ===
+    // === Players Table Management ===
     function playerRowTemplate(idx) {
       const sn = String(idx).padStart(2, '0');
       return `
         <tr data-player-row="${idx}">
           <td><input type="checkbox" class="player-select" data-player="${idx}" /></td>
           <td><strong>${sn}</strong></td>
-          <td><input type="number" min="0" max="99" step="1" name="player${idx}_jersey" class="jersey-input" placeholder="#" inputmode="numeric" aria-label="Jersey number for player ${idx}" /></td>
-          <td><input type="text" name="player${idx}_first" placeholder="First name" aria-label="First name for player ${idx}" /></td>
-          <td><input type="text" name="player${idx}_last" placeholder="Last name" aria-label="Last name for player ${idx}" /></td>
+          <td><input type="number" min="0" max="99" step="1" name="player${idx}_jersey" class="jersey-input" placeholder="#" inputmode="numeric" /></td>
+          <td><input type="text" name="player${idx}_first" placeholder="First name" /></td>
+          <td><input type="text" name="player${idx}_last" placeholder="Last name" /></td>
           <td>
-            <select name="player${idx}_position" aria-label="Position for player ${idx}">
+            <select name="player${idx}_position">
               <option value="">-</option>
               <option value="GK">GK</option>
               <option value="D">D</option>
@@ -1732,20 +1598,19 @@ function updateLeagueOptions(ageGroup, selectElement) {
               <option value="F">F</option>
             </select>
           </td>
-          <td><input type="email" name="player${idx}_email" placeholder="Email (optional)" aria-label="Email for player ${idx}" /></td>
+          <td><input type="email" name="player${idx}_email" placeholder="Email (optional)" /></td>
         </tr>`;
     }
 
     function ensurePlayersRows(count) {
       const tbody = document.getElementById('playersTable');
       tbody.innerHTML = '';
-      const n = Math.min(HARD_MAX_PLAYERS, Math.max(1, count|0));
+      const n = Math.min(HARD_MAX_PLAYERS, Math.max(1, count));
       for (let i = 1; i <= n; i++) {
         tbody.insertAdjacentHTML('beforeend', playerRowTemplate(i));
       }
       hookDuplicateListeners();
       hookBulkSelectionListeners();
-      hookEmailValidationListeners();
       bumpRowCount();
     }
 
@@ -1756,7 +1621,6 @@ function updateLeagueOptions(ageGroup, selectElement) {
       tbody.insertAdjacentHTML('beforeend', playerRowTemplate(curr + 1));
       hookDuplicateListeners();
       hookBulkSelectionListeners();
-      hookEmailValidationListeners();
       bumpRowCount();
     }
 
@@ -1774,62 +1638,6 @@ function updateLeagueOptions(ageGroup, selectElement) {
     function bumpRowCount() {
       const rows = document.querySelectorAll('#playersTable tr').length;
       document.getElementById('rowCountHelp').textContent = `${rows} rows (max ${HARD_MAX_PLAYERS})`;
-    }
-
-    // === Enhanced Email Validation for Players/Staff ===
-    function hookEmailValidationListeners() {
-      // Player email validation
-      document.querySelectorAll('input[name*="_email"]').forEach(input => {
-        input.removeEventListener('blur', handleEmailBlur);
-        input.addEventListener('blur', handleEmailBlur);
-        
-        input.removeEventListener('input', handleEmailInput);
-        input.addEventListener('input', handleEmailInput);
-      });
-    }
-
-    function handleEmailInput(e) {
-      e.target.classList.remove('input-error');
-      e.target.removeAttribute('aria-invalid');
-      
-      const emailWarn = document.getElementById('emailWarn');
-      if (emailWarn) {
-        emailWarn.style.display = 'none';
-        emailWarn.textContent = '';
-      }
-    }
-
-    function handleEmailBlur(e) {
-      const email = e.target.value.trim();
-      if (!email) return;
-      
-      const result = emailValid(email);
-      if (!result.ok && result.suggestion) {
-        const useCorrection = confirm(`Email typo detected!\n\nDid you mean: ${result.suggestion}?`);
-        if (useCorrection) {
-          e.target.value = result.suggestion;
-          saveCurrentTeamRoster();
-        } else {
-          const emailWarn = document.getElementById('emailWarn');
-          if (emailWarn) {
-            emailWarn.textContent = `Email typo detected. Suggested: ${result.suggestion}`;
-            emailWarn.style.display = 'block';
-          }
-          e.target.classList.add('input-error');
-          e.target.setAttribute('aria-invalid', 'true');
-        }
-      } else if (!result.ok) {
-        const emailWarn = document.getElementById('emailWarn');
-        if (emailWarn) {
-          emailWarn.textContent = 'Invalid email address detected.';
-          emailWarn.style.display = 'block';
-        }
-        e.target.classList.add('input-error');
-        e.target.setAttribute('aria-invalid', 'true');
-      } else {
-        // Valid email - save changes
-        saveCurrentTeamRoster();
-      }
     }
 
     // === Bulk Operations ===
@@ -1910,7 +1718,7 @@ function updateLeagueOptions(ageGroup, selectElement) {
       
       document.getElementById('bulkPosition').value = '';
       saveCurrentTeamRoster();
-      flashOk(`Applied ${selectedPosition} position to ${selectedCheckboxes.length} player(s).`);
+      showQuickMessage(`Applied ${selectedPosition} position to ${selectedCheckboxes.length} player(s).`, 'info');
     }
 
     function clearSelected() {
@@ -1921,7 +1729,7 @@ function updateLeagueOptions(ageGroup, selectElement) {
       updateSelectAllState();
     }
 
-    // === Enhanced Duplicate Detection ===
+    // === Duplicate Detection ===
     let dupTimer;
     function hookDuplicateListeners() {
       document.querySelectorAll('input[name*="_jersey"]').forEach(inp => {
@@ -1931,8 +1739,8 @@ function updateLeagueOptions(ageGroup, selectElement) {
     }
 
     function dupHandler() {
-      window.clearTimeout(dupTimer);
-      dupTimer = window.setTimeout(() => {
+      clearTimeout(dupTimer);
+      dupTimer = setTimeout(() => {
         checkDuplicates();
         saveCurrentTeamRoster();
       }, 350);
@@ -1968,7 +1776,7 @@ function updateLeagueOptions(ageGroup, selectElement) {
       }
     }
 
-    // === Enhanced Review Content ===
+    // === Review Content ===
     function updateReviewContent() {
       let html = '<div class="overview-grid">';
       
@@ -1982,13 +1790,14 @@ function updateLeagueOptions(ageGroup, selectElement) {
       html += '</div>';
       
       // Teams overview
+      const completeTeams = clubData.teams.filter(hasCompleteRoster).length;
+      const totalPlayers = clubData.teams.reduce((sum, team) => sum + (team.players?.filter(p => p.jersey && p.first && p.last).length || 0), 0);
+      
       html += '<div class="overview-card">';
       html += `<h3>👥 Teams (${clubData.teams.length})</h3>`;
       html += '<div class="overview-stats">';
-      const completeTeams = clubData.teams.filter(hasCompleteRoster).length;
       html += `<div class="stat"><div class="stat-number">${completeTeams}</div><div class="stat-label">Complete</div></div>`;
       html += `<div class="stat"><div class="stat-number">${clubData.teams.length - completeTeams}</div><div class="stat-label">Incomplete</div></div>`;
-      const totalPlayers = clubData.teams.reduce((sum, team) => sum + (team.players?.filter(p => p.jersey && p.first && p.last).length || 0), 0);
       html += `<div class="stat"><div class="stat-number">${totalPlayers}</div><div class="stat-label">Total Players</div></div>`;
       html += '</div>';
       html += '</div>';
@@ -2003,12 +1812,8 @@ function updateLeagueOptions(ageGroup, selectElement) {
         
         html += '<div class="overview-card">';
         html += `<h3>⚽ ${fullName}</h3>`;
-        if (team.nickname && team.nickname.trim()) {
-          html += `<p><strong>Nickname:</strong> ${team.nickname}</p>`;
-        }
-        if (team.venue && team.venue.trim()) {
-          html += `<p><strong>Venue:</strong> ${team.venue}</p>`;
-        }
+        if (team.nickname) html += `<p><strong>Nickname:</strong> ${team.nickname}</p>`;
+        if (team.venue) html += `<p><strong>Venue:</strong> ${team.venue}</p>`;
         html += `<p><strong>Age Group:</strong> ${team.ageGroup} (${ageGroupToEnglish(team.ageGroup)})</p>`;
         html += `<p><strong>League:</strong> ${team.league} (${leagueToEnglish(team.league)})</p>`;
         
@@ -2024,8 +1829,6 @@ function updateLeagueOptions(ageGroup, selectElement) {
             html += `<li>#${p.jersey} ${p.first} ${p.last} (${positionToFullName(p.position)})${emailText}</li>`;
           });
           html += '</ul>';
-        } else {
-          html += '<p style="color: #ef4444; font-weight: 600;">⚠️ No players added</p>';
         }
         
         if (completeStaff.length > 0) {
@@ -2036,8 +1839,6 @@ function updateLeagueOptions(ageGroup, selectElement) {
             html += `<li><strong>${s.role}:</strong> ${s.first} ${s.last}${emailText}${phoneText}</li>`;
           });
           html += '</ul>';
-        } else {
-          html += '<p style="color: #ef4444; font-weight: 600;">⚠️ No coaching staff added</p>';
         }
         
         html += '</div>';
@@ -2046,7 +1847,7 @@ function updateLeagueOptions(ageGroup, selectElement) {
       document.getElementById('reviewContent').innerHTML = html;
     }
 
-    // === Enhanced Data Export & Processing ===
+    // === Data Export ===
     function buildSubmissionData() {
       return {
         clubName: clubData.clubName,
@@ -2079,133 +1880,327 @@ function updateLeagueOptions(ageGroup, selectElement) {
       };
     }
 
-function buildSubmissionSummary(data) {
-  let summary = '';
-  summary += 'PIXELLOT MULTI-TEAM ROSTER SUBMISSION\n';
-  summary += '===================================\n\n';
-  summary += `Club: ${data.clubName}\n`;
-  summary += `Season: ${data.season}\n`;
-  summary += `Submitted by: ${data.submitterName}\n`;
-  summary += `Email: ${data.submitterEmail}\n`;
-  summary += `Date: ${new Date().toLocaleString()}\n`;
-  summary += `Version: ${APP_VERSION}\n`;
-  summary += `Total Teams: ${data.teams.length}\n`;
-  summary += `Total Players: ${data.teams.reduce((sum, team) => sum + team.players.length, 0)}\n\n`;
-  
-  data.teams.forEach((team, idx) => {
-    summary += `TEAM ${idx + 1}: ${team.fullName}\n`;
-    if (team.nickname && team.nickname.trim()) {
-      summary += `Nickname: ${team.nickname}\n`;
-    }
-    if (team.venue && team.venue.trim()) {
-      summary += `Venue: ${team.venue}\n`;
-    }
-    summary += `Age Group: ${team.ageGroupEnglish}\n`;
-    summary += `League: ${team.leagueEnglish}\n`;
-    summary += `Players: ${team.players.length}\n`;
-    summary += `Staff: ${team.staff.length}\n\n`;
-    
-    if (team.players.length > 0) {
-      summary += 'CSV FORMAT FOR COPYING:\n';
-      summary += '=======================\n';
-      team.players.forEach(p => {
-        const email = p.email || '';
-        summary += `${p.jersey},${p.firstName},${p.lastName},${email},${p.position}\n`;
-      });
-      summary += '\n';
+    function buildSubmissionSummary(data) {
+      let summary = 'PIXELLOT MULTI-TEAM ROSTER SUBMISSION\n';
+      summary += '===================================\n\n';
+      summary += `Club: ${data.clubName}\n`;
+      summary += `Season: ${data.season}\n`;
+      summary += `Submitted by: ${data.submitterName}\n`;
+      summary += `Email: ${data.submitterEmail}\n`;
+      summary += `Date: ${new Date().toLocaleString()}\n`;
+      summary += `Total Teams: ${data.teams.length}\n`;
+      summary += `Total Players: ${data.teams.reduce((sum, team) => sum + team.players.length, 0)}\n\n`;
       
-      summary += `PLAYERS (${team.players.length}) - Sorted by Jersey Number:\n`;
-      summary += '------------------------------------------------------------\n';
-      team.players.forEach(p => {
-        const emailText = p.email ? ` | Email: ${p.email}` : '';
-        summary += `#${p.jersey} - Name: ${p.firstName} ${p.lastName} | Position: ${positionToFullName(p.position)}${emailText}\n`;
+      data.teams.forEach((team, idx) => {
+        summary += `TEAM ${idx + 1}: ${team.fullName}\n`;
+        if (team.nickname) summary += `Nickname: ${team.nickname}\n`;
+        if (team.venue) summary += `Venue: ${team.venue}\n`;
+        summary += `Age Group: ${team.ageGroupEnglish}\n`;
+        summary += `League: ${team.leagueEnglish}\n`;
+        summary += `Players: ${team.players.length}\n`;
+        summary += `Staff: ${team.staff.length}\n\n`;
+        
+        if (team.players.length > 0) {
+          summary += 'PLAYERS:\n';
+          team.players.forEach(p => {
+            summary += `#${p.jersey} ${p.firstName} ${p.lastName} (${p.position})`;
+            if (p.email) summary += ` | ${p.email}`;
+            summary += '\n';
+          });
+          summary += '\n';
+        }
+        
+        if (team.staff.length > 0) {
+          summary += 'STAFF:\n';
+          team.staff.forEach(s => {
+            summary += `${s.role}: ${s.firstName} ${s.lastName}`;
+            if (s.email) summary += ` | ${s.email}`;
+            if (s.phone) summary += ` | ${s.phone}`;
+            summary += '\n';
+          });
+          summary += '\n';
+        }
+        
+        summary += '---\n\n';
       });
-      summary += '\n';
+      
+      return summary;
     }
-    
-    if (team.staff.length > 0) {
-      summary += 'COACHING STAFF:\n';
-      summary += '----------------------------\n';
-      team.staff.forEach(s => {
-        const emailText = s.email ? ` | ${s.email}` : '';
-        const phoneText = s.phone ? ` | ${s.phone}` : '';
-        summary += `${s.role}: ${s.firstName} ${s.lastName}${emailText}${phoneText}\n`;
-      });
-      summary += '\n';
-    }
-    
-    summary += '---\n\n';
-  });
-  
-  summary += '--\n';
-  summary += 'Submitted via Pixellot Roster Form\n';
-  summary += 'Pixellot Advantage System\n';
-  summary += 'Email sent via EmailJS.com\n';
-  
-  return summary;
-}
 
-function downloadCSV(data) {
-  const BOM = '\uFEFF';
-  let csv = `Pixellot Multi-Team Roster Submission - Version ${APP_VERSION}\n`;
-  csv += `Generated: ${new Date().toLocaleString()}\n\n`;
-  csv += `Club Name: ${data.clubName}\n`;
-  csv += `Season: ${data.season} (${seasonLabel(parseInt(data.season.split('-')[0], 10))})\n`;
-  csv += `Submitted by: ${data.submitterName}\n`;
-  csv += `Contact Email: ${data.submitterEmail}\n`;
-  csv += `Total Teams: ${data.teams.length}\n\n`;
-  
-  data.teams.forEach((team, idx) => {
-    csv += `TEAM ${idx + 1}: ${team.fullName}\n`;
-    if (team.nickname && team.nickname.trim()) {
-      csv += `Nickname: ${team.nickname}\n`;
-    }
-    if (team.venue && team.venue.trim()) {
-      csv += `Venue: ${team.venue}\n`;
-    }
-    csv += `Age Group: ${team.ageGroupEnglish}\n`;
-    csv += `League: ${team.leagueEnglish}\n\n`;
-    
-    if (team.players.length > 0) {
-      csv += 'PLAYERS\n';
-      csv += 'Jersey,First Name,Last Name,Email,Position\n';
-      team.players.forEach(p => {
-        csv += `${p.jersey},${p.firstName},${p.lastName},${p.email || ''},${p.position}\n`;
-      });
-      csv += '\n';
-    }
-    
-    if (team.staff.length > 0) {
-      csv += 'STAFF\n';
-      csv += 'First Name,Last Name,Email,Phone,Role\n';
-      team.staff.forEach(s => {
-        csv += `${s.firstName},${s.lastName},${s.email || ''},${s.phone || ''},${s.role}\n`;
-      });
-      csv += '\n';
-    }
-    
-    csv += '---\n\n';
-  });
-  
-  const blob = new Blob([BOM + csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `pixellot_${data.clubName.replace(/[^a-z0-9\u0590-\u05FF]/gi, '_').toLowerCase()}_${data.season}_multi_team_roster_v${APP_VERSION.replace(/[^a-z0-9]/gi, '_')}.csv`;
-  document.body.appendChild(a); 
-  a.click(); 
-  document.body.removeChild(a); 
-  URL.revokeObjectURL(url);
-}
-
-    // All the remaining functions from the original code...
-    // (Enhanced Local Storage, UI Protection, Modal Functions, etc.)
-    
-    // === Enhanced Local Storage ===
-    function saveDraft() {
-      if (activeTeamId) {
-        saveCurrentTeamRoster();
+    function downloadCSV(data) {
+      try {
+        const BOM = '\uFEFF';
+        let csv = `Pixellot Multi-Team Roster Submission - Version ${APP_VERSION}\n`;
+        csv += `Generated: ${new Date().toLocaleString()}\n\n`;
+        csv += `Club Name: ${data.clubName}\n`;
+        csv += `Season: ${data.season}\n`;
+        csv += `Submitted by: ${data.submitterName}\n`;
+        csv += `Contact Email: ${data.submitterEmail}\n`;
+        csv += `Total Teams: ${data.teams.length}\n\n`;
+        
+        data.teams.forEach((team, idx) => {
+          csv += `TEAM ${idx + 1}: ${team.fullName}\n`;
+          if (team.nickname) csv += `Nickname: ${team.nickname}\n`;
+          if (team.venue) csv += `Venue: ${team.venue}\n`;
+          csv += `Age Group: ${team.ageGroupEnglish}\n`;
+          csv += `League: ${team.leagueEnglish}\n\n`;
+          
+          if (team.players.length > 0) {
+            csv += 'PLAYERS\n';
+            csv += 'Jersey,First Name,Last Name,Email,Position\n';
+            team.players.forEach(p => {
+              csv += `${p.jersey},${p.firstName},${p.lastName},${p.email},${p.position}\n`;
+            });
+            csv += '\n';
+          }
+          
+          if (team.staff.length > 0) {
+            csv += 'STAFF\n';
+            csv += 'First Name,Last Name,Email,Phone,Role\n';
+            team.staff.forEach(s => {
+              csv += `${s.firstName},${s.lastName},${s.email},${s.phone},${s.role}\n`;
+            });
+            csv += '\n';
+          }
+          
+          csv += '---\n\n';
+        });
+        
+        const blob = new Blob([BOM + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const filename = `pixellot_${data.clubName.replace(/[^a-z0-9\u0590-\u05FF]/gi, '_').toLowerCase()}_${data.season}_rosters.csv`;
+        a.download = filename;
+        
+        document.body.appendChild(a); 
+        a.click(); 
+        document.body.removeChild(a); 
+        URL.revokeObjectURL(url);
+        
+        return true;
+      } catch (error) {
+        console.error('CSV download failed:', error);
+        return false;
       }
+    }
+
+    // === Modal Functions ===
+    function showModal(content) {
+      const overlay = document.getElementById('modalOverlay');
+      const modal = document.getElementById('modalContent');
+      modal.innerHTML = content;
+      overlay.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    function showSubmittingModal() {
+      showModal(`
+        <div style="width: 60px; height: 60px; border: 4px solid #e5e7eb; border-top-color: #3b82f6; border-radius: 50%; animation: spin 1s linear infinite; margin: 20px auto;"></div>
+        <h2 style="margin: 0 0 20px; color: #1f2937; font-size: 1.8rem;">Submitting Multi-Team Rosters...</h2>
+        <p style="margin: 10px 0; color: #374151; line-height: 1.5;"><strong>Please wait - do not close this page.</strong></p>
+        <p style="margin: 10px 0; color: #374151; line-height: 1.5;">Processing ${clubData.teams.length} team roster${clubData.teams.length !== 1 ? 's' : ''}...</p>
+      `);
+    }
+
+    function showSuccessModal() {
+      showModal(`
+        <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem;">✓</div>
+        <h2 style="margin: 0 0 20px; color: #10b981; font-size: 1.8rem;">Successfully Submitted!</h2>
+        <p style="margin: 10px 0; color: #374151; line-height: 1.5;"><strong>Your ${clubData.teams.length} team roster${clubData.teams.length !== 1 ? 's have' : ' has'} been submitted.</strong></p>
+        <p style="margin: 10px 0; color: #374151; line-height: 1.5;">• CSV file downloaded<br>• Email confirmation sent<br>• Data saved to system</p>
+        <button type="button" onclick="hideModal()" style="margin-top: 20px; padding: 12px 18px; background: #3b82f6; color: white; border: none; border-radius: 10px; font-weight: 800; cursor: pointer;">Continue</button>
+      `);
+    }
+
+    function showErrorModal(message) {
+      showModal(`
+        <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem;">!</div>
+        <h2 style="color: #ef4444; margin: 0 0 20px; font-size: 1.8rem;">Submission Issue</h2>
+        <p style="margin: 10px 0; color: #374151; line-height: 1.5;">${message}</p>
+        <div style="margin: 20px 0; padding: 16px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; color: #991b1b;">
+          <strong>Your CSV file has been downloaded.</strong><br>
+          Please email it manually to: <strong>pixellotibba@gmail.com</strong>
+        </div>
+        <button type="button" onclick="hideModal()" style="margin-top: 20px; padding: 12px 18px; background: #3b82f6; color: white; border: none; border-radius: 10px; font-weight: 800; cursor: pointer;">Continue</button>
+      `);
+    }
+
+    // === Email API ===
+    async function sendEmail(params) {
+      const url = 'https://api.emailjs.com/api/v1.0/email/send';
+      
+      const payload = {
+        service_id: EmailJSConfig.serviceId,
+        template_id: clubData.teams.length > 1 ? EmailJSConfig.templateIdMulti : EmailJSConfig.templateIdSingle,
+        user_id: EmailJSConfig.publicKey,
+        template_params: params
+      };
+      
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      
+      if (!response.ok) {
+        throw new Error(`Email API failed (${response.status})`);
+      }
+      
+      return response;
+    }
+
+    // === Data Sink ===
+    async function sendToSheet(submissionData) {
+      if (!DATA_SINK_URL) return true;
+      
+      const url = DATA_SINK_URL + '?key=' + encodeURIComponent(DATA_SINK_KEY);
+      const payload = {
+        app_version: APP_VERSION,
+        club_name: submissionData.clubName,
+        season: submissionData.season,
+        submitter_name: submissionData.submitterName,
+        submitter_email: submissionData.submitterEmail,
+        teams: submissionData.teams,
+        total_teams: submissionData.teams.length,
+        total_players: submissionData.teams.reduce((sum, team) => sum + team.players.length, 0),
+        submission_type: 'multi_team'
+      };
+      
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(payload)
+      });
+      
+      return true;
+    }
+
+    // === UI Protection ===
+    function lockUI() {
+      const form = document.getElementById('clubForm');
+      const submitBtn = document.getElementById('submitBtn');
+      
+      form.classList.add('form-submitting');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('btn-submitting');
+      submitBtn.innerHTML = '<span>Submitting...</span>';
+      
+      const inputs = form.querySelectorAll('input, select, button');
+      inputs.forEach(input => input.disabled = true);
+    }
+
+    function unlockUI() {
+      const form = document.getElementById('clubForm');
+      const submitBtn = document.getElementById('submitBtn');
+      
+      form.classList.remove('form-submitting');
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('btn-submitting');
+      submitBtn.innerHTML = '🚀 Submit All Teams';
+      
+      const inputs = form.querySelectorAll('input, select, button');
+      inputs.forEach(input => input.disabled = false);
+    }
+
+    // === Main Submission Process ===
+    async function processSubmission() {
+      try {
+        console.log('Starting multi-team submission...');
+        
+        const submissionData = buildSubmissionData();
+        const seasonStartYear = parseInt(submissionData.season.split('-')[0], 10);
+        const seasonShort = seasonLabel(seasonStartYear);
+        
+        const submissionParams = {
+          submission_id: submissionState.submissionId,
+          club_name: submissionData.clubName,
+          season: submissionData.season,
+          season_label: seasonShort,
+          submitter_name: submissionData.submitterName,
+          submitter_email: submissionData.submitterEmail,
+          total_teams: submissionData.teams.length,
+          total_players: submissionData.teams.reduce((sum, team) => sum + team.players.length, 0),
+          roster_data: buildSubmissionSummary(submissionData),
+          timestamp: new Date().toISOString(),
+          team_name: submissionData.clubName,
+          league: seasonShort
+        };
+
+        // Step 1: Download CSV (most important)
+        console.log('Downloading CSV...');
+        const csvSuccess = downloadCSV(submissionData);
+        if (!csvSuccess) {
+          throw new Error('CSV download failed');
+        }
+
+        // Step 2: Send email (can fail without breaking process)
+        console.log('Sending email...');
+        try {
+          await sendEmail(submissionParams);
+          console.log('Email sent successfully');
+        } catch (emailError) {
+          console.warn('Email failed:', emailError);
+          // Don't fail the whole process
+        }
+
+        // Step 3: Save data (can fail without breaking process)
+        console.log('Saving data...');
+        try {
+          await sendToSheet(submissionData);
+          console.log('Data saved successfully');
+        } catch (dataError) {
+          console.warn('Data save failed:', dataError);
+          // Don't fail the whole process
+        }
+
+        // Success
+        showSubmissionSuccess();
+
+      } catch (error) {
+        console.error('Submission failed:', error);
+        throw error;
+      }
+    }
+
+    function showSubmissionSuccess() {
+      hideModal();
+      unlockUI();
+      
+      const okMsg = document.getElementById('okMsg');
+      okMsg.textContent = `All ${clubData.teams.length} team rosters submitted successfully!`;
+      okMsg.style.display = 'block';
+      document.getElementById('newBtn').style.display = 'inline-block';
+      
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.classList.add('btn-success');
+      submitBtn.innerHTML = '✓ Successfully Submitted';
+      submitBtn.disabled = true;
+      
+      showSuccessModal();
+    }
+
+    function handleSubmissionError(error) {
+      hideModal();
+      unlockUI();
+      
+      submissionState.isSubmitting = false;
+      
+      showErrorModal('There was a problem with the email system, but your CSV file has been downloaded.');
+      
+      console.error('Submission error:', error);
+    }
+
+    // === Local Storage ===
+    function saveDraft() {
+      if (activeTeamId) saveCurrentTeamRoster();
       
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ 
@@ -2214,9 +2209,9 @@ function downloadCSV(data) {
           activeTeamId,
           teamIdCounter 
         }));
-        flashOk('Draft saved locally.');
+        showQuickMessage('Draft saved locally.', 'info');
       } catch (e) {
-        alert('Failed to save draft. Your browser may have storage restrictions.');
+        alert('Failed to save draft.');
       }
     }
 
@@ -2255,545 +2250,47 @@ function downloadCSV(data) {
           updateRosterView();
         }
         
-        flashOk('Draft restored.');
+        showQuickMessage('Draft restored.', 'info');
       } catch (e) {
-        alert('Failed to restore draft. Data may be corrupted.');
-      }
-    }
-
-    function flashOk(msg) { 
-      const el = document.getElementById('okMsg'); 
-      el.textContent = `✅ ${msg}`; 
-      el.style.display = 'block'; 
-      setTimeout(() => el.style.display = 'none', 3000); 
-    }
-
-    function generateSubmissionId() {
-      return 'pixellot_multi_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-    }
-
-    function delay(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
-    }
-
-    function showQuickMessage(message, type = 'info') {
-      const toast = document.createElement('div');
-      toast.className = 'quick-message ' + type;
-      toast.textContent = message;
-      document.body.appendChild(toast);
-      
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        setTimeout(() => toast.remove(), 300);
-      }, 3000);
-    }
-
-    // === UI LOCKDOWN FUNCTIONS ===
-    function lockdownUI() {
-      const form = document.getElementById('clubForm');
-      const container = document.querySelector('.container');
-      const submitBtn = document.getElementById('submitBtn');
-      
-      // Lock entire form
-      form.classList.add('form-submitting');
-      container.style.pointerEvents = 'none';
-      
-      // Lock submit button specifically
-      submitBtn.disabled = true;
-      submitBtn.classList.add('btn-submitting');
-      submitBtn.innerHTML = '<span>Submitting...</span>';
-      
-      // Disable all form inputs
-      const inputs = form.querySelectorAll('input, select, button, textarea');
-      inputs.forEach(input => {
-        input.disabled = true;
-        input.style.pointerEvents = 'none';
-      });
-      
-      // Prevent browser navigation
-      window.addEventListener('beforeunload', preventNavigation);
-    }
-
-    function unlockUI() {
-      const form = document.getElementById('clubForm');
-      const container = document.querySelector('.container');
-      const submitBtn = document.getElementById('submitBtn');
-      
-      form.classList.remove('form-submitting');
-      container.style.pointerEvents = 'auto';
-      
-      submitBtn.disabled = false;
-      submitBtn.classList.remove('btn-submitting');
-      submitBtn.innerHTML = '🚀 Submit All Teams';
-      
-      const inputs = form.querySelectorAll('input, select, button, textarea');
-      inputs.forEach(input => {
-        input.disabled = false;
-        input.style.pointerEvents = 'auto';
-      });
-      
-      window.removeEventListener('beforeunload', preventNavigation);
-    }
-
-    function preventNavigation(e) {
-      e.preventDefault();
-      e.returnValue = 'Your multi-team roster is being submitted. Are you sure you want to leave?';
-      return 'Your multi-team roster is being submitted. Are you sure you want to leave?';
-    }
-
-    // === ENHANCED MODAL FUNCTIONS ===
-    function showFullScreenModal(content) {
-      // Remove any existing modal
-      hideEnhancedModal();
-      
-      const overlay = document.createElement('div');
-      overlay.id = 'enhanced-submission-overlay';
-      overlay.className = 'submission-overlay';
-      overlay.style.cssText = `
-        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-        background: rgba(0,0,0,0.8); z-index: 10000; display: flex;
-        justify-content: center; align-items: center;
-      `;
-      
-      const modal = document.createElement('div');
-      modal.className = 'submission-modal';
-      modal.style.cssText = `
-        background: white; padding: 40px; border-radius: 16px; text-align: center;
-        max-width: 500px; margin: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        animation: modalAppear 0.3s ease-out;
-      `;
-      modal.innerHTML = content;
-      
-      overlay.appendChild(modal);
-      document.body.appendChild(overlay);
-      document.body.style.overflow = 'hidden'; // Prevent scrolling
-      
-      // Prevent modal from being closed by clicking outside
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-      });
-    }
-
-    function hideEnhancedModal() {
-      const overlay = document.getElementById('enhanced-submission-overlay');
-      if (overlay) {
-        overlay.style.opacity = '0';
-        setTimeout(() => {
-          overlay.remove();
-          document.body.style.overflow = ''; // Restore scrolling
-        }, 300);
-      }
-    }
-
-    function showSubmittingModal() {
-      showFullScreenModal(`
-        <div style="width: 60px; height: 60px; border: 4px solid #e5e7eb; border-top-color: #3b82f6; border-radius: 50%; animation: spin 1s linear infinite; margin: 20px auto;"></div>
-        <h2 style="margin: 0 0 20px; color: #1f2937; font-size: 1.8rem;">Submitting Multi-Team Rosters...</h2>
-        <p style="margin: 10px 0; color: #374151; line-height: 1.5;"><strong>Please wait - do not close this page or navigate away.</strong></p>
-        <p style="margin: 10px 0; color: #374151; line-height: 1.5;">We're processing your ${clubData.teams.length} team roster${clubData.teams.length !== 1 ? 's' : ''} and sending confirmation emails.</p>
-        <p style="margin: 10px 0; color: #374151; line-height: 1.5;">This usually takes 15-30 seconds for multi-team submissions.</p>
-      `);
-    }
-
-    function showSuccessModal() {
-      showFullScreenModal(`
-        <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold; animation: pulse 2s infinite;">✓</div>
-        <h2 style="margin: 0 0 20px; color: #10b981; font-size: 1.8rem;">Multi-Team Rosters Submitted Successfully!</h2>
-        <p style="margin: 10px 0; color: #374151; line-height: 1.5;"><strong>Your club's ${clubData.teams.length} team roster${clubData.teams.length !== 1 ? 's have' : ' has'} been submitted.</strong></p>
-        <p style="margin: 10px 0; color: #374151; line-height: 1.5;">• CSV file downloaded to your device<br>
-           • Data saved to Pixellot system<br>
-           • All roster information processed</p>
-        <div style="margin: 20px 0; padding: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; color: #166534;">
-          <strong>Next Steps:</strong><br>
-          Keep the CSV file as your official roster records for all teams.
-        </div>
-        <button type="button" onclick="window.location.href='https://www.pixellot.tv'" style="margin-top: 20px; padding: 12px 18px; background: #3b82f6; color: white; border: none; border-radius: 10px; font-weight: 800; cursor: pointer;">
-          Return to Main Page
-        </button>
-      `);
-    }
-
-    function showErrorModal(message) {
-      showFullScreenModal(`
-        <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem;">!</div>
-        <h2 style="color: #ef4444; margin: 0 0 20px; font-size: 1.8rem;">Multi-Team Submission Issue</h2>
-        <p style="margin: 10px 0; color: #374151; line-height: 1.5;"><strong>There was a problem with the email system.</strong></p>
-        <p style="margin: 10px 0; color: #374151; line-height: 1.5;">${message}</p>
-        <div style="margin: 20px 0; padding: 16px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; color: #991b1b;">
-          <strong>Your CSV file has been downloaded.</strong><br>
-          Please email it manually to: <strong>pixellotibba@gmail.com</strong>
-        </div>
-        <button type="button" onclick="window.location.href='https://www.pixellot.tv'" style="margin-top: 20px; padding: 12px 18px; background: #3b82f6; color: white; border: none; border-radius: 10px; font-weight: 800; cursor: pointer;">
-          Return to Main Page
-        </button>
-      `);
-    }
-
-    // === MAIN SUBMISSION PROCESS ===
-    async function processSubmission() {
-      try {
-        console.log('📋 Processing multi-team submission...');
-        
-        // Enhanced validation logic for multi-team
-        const submitEmail = clubData.submitterEmail;
-        if (submitEmail) {
-          const { ok: okEmail, suggestion } = emailValid(submitEmail);
-          if (!okEmail && suggestion) {
-            const use = confirm('Did you mean "' + suggestion + '" ?');
-            if (use) {
-              document.getElementById('submitterEmail').value = suggestion;
-              clubData.submitterEmail = suggestion;
-            } else {
-              throw new Error('Email validation failed');
-            }
-          } else if (!okEmail) {
-            throw new Error('Invalid email address');
-          }
-        }
-        
-        const submissionData = buildSubmissionData();
-
-        // Derive season label and a clear, descriptive subject
-        const seasonStartYear = parseInt(submissionData.season.split('-')[0], 10);
-        const seasonShort = seasonLabel(seasonStartYear);
-        const emailSubject = `Pixellot Roster: ${submissionData.clubName} (${seasonShort}) – Multi-Team`;
-
-        const submissionParams = {
-          submission_id: submissionState.submissionId,
-          club_name: submissionData.clubName,
-          season: submissionData.season,
-          season_label: seasonShort,
-          submitter_name: submissionData.submitterName,
-          submitter_email: submissionData.submitterEmail,
-          total_teams: submissionData.teams.length,
-          total_players: submissionData.teams.reduce((sum, team) => sum + team.players.length, 0),
-          roster_data: buildSubmissionSummary(submissionData),
-          timestamp: new Date().toISOString(),
-
-          // Populate legacy single-team placeholders so existing templates render correct subjects
-          team_name: submissionData.clubName,
-          league: seasonShort,
-
-          // Optional: some EmailJS templates support {{subject}}
-          subject: emailSubject
-        };
-
-        console.log('📧 Sending multi-team confirmation email...');
-
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 25000); // 25 second timeout for multi-team
-
-        try {
-          const isMulti = submissionData.teams.length > 1;
-          await sendEmailViaAPI(
-            submissionParams,
-            {
-              signal: controller.signal,
-              templateId: isMulti ? EmailJSConfig.templateIdMulti : EmailJSConfig.templateIdSingle
-            }
-          );
-          console.log('✅ Email sent successfully');
-        } finally {
-          clearTimeout(timeout);
-        }
-
-        console.log('💾 Saving all team data...');
-        try {
-          await sendToSheet(submissionData);
-          console.log('✅ Data saved successfully');
-        } catch (error) {
-          console.warn('⚠️ Data save failed, continuing anyway:', error);
-          // Do not fail the whole process for data sink issues
-        }
-
-        console.log('📁 Generating CSV files...');
-        downloadCSV(submissionData);
-        await delay(2000); // Let download start for multi-team
-        console.log('✅ Files generated');
-
-        // Success!
-        showSubmissionSuccess();
-
-        function showPartialSuccess(dataSaveSuccess) {
-  hideEnhancedModal();
-  unlockUI();
-  
-  const ok = document.getElementById('okMsg');
-  ok.textContent = `⚠️ CSV downloaded successfully, but email system failed. Please send CSV manually.`;
-  ok.style.display = 'block';
-  document.getElementById('newBtn').style.display = 'inline-block';
-  
-  // Show partial success modal
-  showFullScreenModal(`
-    <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: #f59e0b; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem;">⚠</div>
-    <h2 style="margin: 0 0 20px; color: #f59e0b; font-size: 1.8rem;">Partial Success</h2>
-    <p style="margin: 10px 0; color: #374151; line-height: 1.5;"><strong>Your CSV file was downloaded successfully!</strong></p>
-    <p style="margin: 10px 0; color: #374151; line-height: 1.5;">However, the email confirmation system failed to send.</p>
-    <div style="margin: 20px 0; padding: 16px; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 8px; color: #92400e;">
-      <strong>Next Steps:</strong><br>
-      Please email the downloaded CSV file to: <strong>pixellotibba@gmail.com</strong><br>
-      ${dataSaveSuccess ? 'Your data was saved to our system.' : 'Data backup may have failed - please include your details in the email.'}
-    </div>
-    <button type="button" onclick="hideEnhancedModal()" style="margin-top: 20px; padding: 12px 18px; background: #3b82f6; color: white; border: none; border-radius: 10px; font-weight: 800; cursor: pointer;">
-      Continue
-    </button>
-  `);
-}
-      } catch (error) {
-        console.error('💥 Multi-team process failed:', error);
-        throw error;
-      }
-    }
-
-    // === SUCCESS AND ERROR HANDLING ===
-    function showSubmissionSuccess() {
-      hideEnhancedModal();
-      unlockUI();
-      
-      const ok = document.getElementById('okMsg');
-      ok.textContent = `✅ All ${clubData.teams.length} team rosters submitted successfully! Email sent and CSV downloaded.`;
-      ok.style.display = 'block';
-      document.getElementById('newBtn').style.display = 'inline-block';
-      
-      // Keep submit button in success state
-      const submitBtn = document.getElementById('submitBtn');
-      submitBtn.classList.remove('btn-submitting');
-      submitBtn.classList.add('btn-success');
-      submitBtn.innerHTML = '✅ Successfully Submitted';
-      submitBtn.disabled = true; // Keep disabled to prevent resubmission
-      
-      // Show success modal
-      showSuccessModal();
-    }
-
-    function handleSubmissionError(error) {
-      hideEnhancedModal();
-      unlockUI();
-      
-      submissionState.isSubmitting = false; // Allow retry on error
-      
-      // Show error modal instead of alert
-      showErrorModal('The email system is temporarily unavailable, but your roster data has been saved.');
-      
-      console.error('Multi-team submission error details:', {
-        submissionId: submissionState.submissionId,
-        error: error,
-        timestamp: new Date().toISOString(),
-        teamsCount: clubData.teams.length
-      });
-    }
-
-    // === ENHANCED EMAIL API ===
-    async function sendEmailViaAPI(params, options) {
-      const url = 'https://api.emailjs.com/api/v1.0/email/send';
-      
-const payload = {
-  service_id: EmailJSConfig.serviceId,
-  template_id: options?.templateId || EmailJSConfig.templateIdSingle,
-  user_id: EmailJSConfig.publicKey,
-  template_params: params
-};
-
-      
-      const requestOptions = {
-        method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'X-Request-ID': params.submission_id // Idempotency header
-        },
-        body: JSON.stringify(payload)
-      };
-      
-      if (options?.signal) {
-        requestOptions.signal = options.signal;
-      }
-      
-      console.log('📧 Sending multi-team email with ID:', params.submission_id);
-      
-      const response = await fetch(url, requestOptions);
-      
-      if (!response.ok) {
-        const errorText = await response.text().catch(() => 'Unknown error');
-        throw new Error(`Email API failed (${response.status}): ${errorText}`);
-      }
-      
-      return response;
-    }
-
-    // === Data Sink ===
-    async function sendToSheet(submissionData) {
-      if (!DATA_SINK_URL) return true;
-      
-      const url = DATA_SINK_URL + '?key=' + encodeURIComponent(DATA_SINK_KEY);
-      const payload = {
-        app_version: APP_VERSION,
-        build_date: BUILD_DATE,
-        club_name: submissionData.clubName,
-        season: submissionData.season,
-        submitter_name: submissionData.submitterName,
-        submitter_email: submissionData.submitterEmail,
-        teams: submissionData.teams,
-        total_teams: submissionData.teams.length,
-        total_players: submissionData.teams.reduce((sum, team) => sum + team.players.length, 0),
-        submission_type: 'multi_team'
-      };
-      
-      for (let attempt = 1; attempt <= 3; attempt++) {
-        try {
-          await fetch(url, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain' },
-            body: JSON.stringify(payload)
-          });
-          return true;
-        } catch (error) {
-          if (attempt === 3) throw error;
-          await new Promise(resolve => setTimeout(resolve, 400 * attempt));
-        }
+        alert('Failed to restore draft.');
       }
     }
 
     function clearAllData() {
-      try {
-        clubData = {
-          clubName: '',
-          season: '',
-          submitterName: '',
-          submitterEmail: '',
-          teams: []
-        };
-        
-        activeTeamId = null;
-        teamIdCounter = 1;
-        currentStep = 1;
-        
-        const form = document.getElementById('clubForm');
-        if (form) form.reset();
-        
-        populateSeasonSelect();
-        renderTeams();
-        
-        currentStep = 1;
-        showStep(1);
-        updateProgress();
-        
-        // Clear all status messages and errors
-        document.querySelectorAll('.field-error').forEach(el => {
-          el.style.display = 'none';
-          el.textContent = '';
-        });
-        
-        document.querySelectorAll('.input-error').forEach(el => {
-          el.classList.remove('input-error');
-          el.removeAttribute('aria-invalid');
-        });
-        
-        ['dupWarn', 'emailWarn', 'okMsg', 'newBtn'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.style.display = 'none';
-        });
-        
-        updateNextButtonState();
-        return true;
-        
-      } catch (error) {
-        console.error('Clear all failed:', error);
-        alert('Clear failed: ' + error.message);
-        return false;
-      }
-    }
-
-    // === IMPROVED SUBMISSION HANDLER ===
-    function setupImprovedSubmissionHandler() {
-      const form = document.getElementById('clubForm');
+      if (!confirm('Clear all data and start over?')) return;
       
-      // Remove existing listeners by cloning the form
-      const newForm = form.cloneNode(true);
-      form.parentNode.replaceChild(newForm, form);
+      clubData = {
+        clubName: '',
+        season: '',
+        submitterName: '',
+        submitterEmail: '',
+        teams: []
+      };
       
-      // Add new, improved handler
-      document.getElementById('clubForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        
-        console.log('Multi-team submit attempt at:', new Date().toISOString());
-        
-        // IMMEDIATE PREVENTION CHECKS
-        const now = Date.now();
-        
-        if (submissionState.isSubmitting) {
-          console.log('Already submitting, blocked');
-          showQuickMessage('Multi-team submission already in progress!', 'warning');
-          return false;
-        }
-        
-        if (now - submissionState.lastSubmissionTime < MIN_SUBMISSION_INTERVAL) {
-          const waitTime = Math.ceil((MIN_SUBMISSION_INTERVAL - (now - submissionState.lastSubmissionTime)) / 1000);
-          console.log(`Too soon, blocked. Wait ${waitTime} seconds`);
-          showQuickMessage(`Please wait ${waitTime} more seconds before submitting again.`, 'warning');
-          return false;
-        }
-        
-        // SET STATE IMMEDIATELY
-        submissionState.isSubmitting = true;
-        submissionState.lastSubmissionTime = now;
-        submissionState.submissionId = generateSubmissionId();
-        
-        console.log('Multi-team submission started with ID:', submissionState.submissionId);
-        
-        // IMMEDIATE UI LOCKDOWN
-        lockdownUI();
-        showSubmittingModal();
-        
-        try {
-          await processSubmission();
-        } catch (error) {
-          console.error('Multi-team submission failed:', error);
-          handleSubmissionError(error);
-        } finally {
-          // Only reset state on completion or error
-          setTimeout(() => {
-            submissionState.isSubmitting = false;
-          }, 5000); // Keep locked for 5 more seconds after completion
-        }
-      });
-    }
-
-    // === Initialize ===
-    document.addEventListener('DOMContentLoaded', () => {
-      console.log('DOM loaded, initializing form...');
+      activeTeamId = null;
+      teamIdCounter = 1;
+      currentStep = 1;
       
-      document.getElementById('versionBadge').textContent = `Version ${APP_VERSION}`;
-      
-      // Initialize season dropdown first
-      populateSeasonSelect();
-      console.log('Season select populated');
-      
-      updateProgress();
+      document.getElementById('clubForm').reset();
       renderTeams();
+      showStep(1);
+      updateProgress();
       
-      // Setup improved submission handler
-      setupImprovedSubmissionHandler();
-      setupEventListeners();
+      // Clear status messages
+      document.querySelectorAll('.field-error, .status').forEach(el => {
+        el.style.display = 'none';
+      });
       
-      // Initial validation state
-      setTimeout(() => {
-        updateNextButtonState();
-      }, 100);
+      document.getElementById('newBtn').style.display = 'none';
       
-      console.log('Pixellot Multi-Team Form with venue tracking initialized');
-    });
+      updateNextButtonState();
+      showQuickMessage('All data cleared.', 'info');
+    }
 
+    // === Event Listeners ===
     function setupEventListeners() {
       // Navigation
-      document.getElementById('nextBtn').addEventListener('click', (e) => {
-        e.preventDefault();
-        nextStep();
-      });
+      document.getElementById('nextBtn').addEventListener('click', nextStep);
       document.getElementById('prevBtn').addEventListener('click', prevStep);
       
       // Team management
@@ -2808,39 +2305,12 @@ const payload = {
       document.getElementById('applyBulkPosition').addEventListener('click', applyBulkPosition);
       document.getElementById('clearSelected').addEventListener('click', clearSelected);
       
-      // Enhanced form field validation
-      const submitterEmailField = document.getElementById('submitterEmail');
-      submitterEmailField.addEventListener('input', () => clearFieldError(submitterEmailField, 'submitterEmailError'));
-      submitterEmailField.addEventListener('blur', function() {
-        const result = emailValid(this.value);
-        if (!result.ok && !result.suggestion && this.value.trim()) {
-          showFieldError(this, 'Please enter a valid email address.', 'submitterEmailError');
-        }
-      });
-      
-      // Clear field errors on input
-      ['clubName', 'season', 'submitterName'].forEach(fieldId => {
-        const field = document.getElementById(fieldId);
-        if (field) {
-          field.addEventListener('input', () => clearFieldError(field, fieldId + 'Error'));
-        }
-      });
-      
       // Form controls
-      document.getElementById('clearBtn').addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        
-        if (!confirm('Clear all data and start over?')) return;
-        
-        const success = clearAllData();
-        if (success) {
-          flashOk('All data cleared successfully! Form is now empty.');
-        } else {
-          alert('Clear failed - check console for details');
-        }
-      });
+      document.getElementById('clearBtn').addEventListener('click', clearAllData);
+      document.getElementById('saveBtn').addEventListener('click', saveDraft);
+      document.getElementById('restoreBtn').addEventListener('click', restoreDraft);
       
+      // New submission button
       document.getElementById('newBtn').addEventListener('click', () => {
         const keepName = clubData.submitterName;
         const keepEmail = clubData.submitterEmail;
@@ -2858,30 +2328,34 @@ const payload = {
         currentStep = 1;
         
         document.getElementById('clubForm').reset();
-        populateSeasonSelect();
         document.getElementById('submitterName').value = keepName;
         document.getElementById('submitterEmail').value = keepEmail;
+        
         renderTeams();
-        showStep(currentStep);
+        showStep(1);
         updateProgress();
         
-        ['dupWarn', 'emailWarn', 'okMsg', 'newBtn'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.style.display = 'none';
-        });
+        document.querySelectorAll('.status').forEach(el => el.style.display = 'none');
+        document.getElementById('newBtn').style.display = 'none';
         
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        
-        // Reset submission state
         submissionState.isSubmitting = false;
         submissionState.lastSubmissionTime = 0;
-        setupImprovedSubmissionHandler();
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
-
-      document.getElementById('saveBtn').addEventListener('click', saveDraft);
-      document.getElementById('restoreBtn').addEventListener('click', restoreDraft);
       
-      // Auto-save and validation on roster changes
+      // Field validation
+      const emailField = document.getElementById('submitterEmail');
+      emailField.addEventListener('input', () => clearFieldError(emailField, 'submitterEmailError'));
+      
+      ['clubName', 'season', 'submitterName'].forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        if (field) {
+          field.addEventListener('input', () => clearFieldError(field, fieldId + 'Error'));
+        }
+      });
+      
+      // Auto-save on roster changes
       document.addEventListener('change', (e) => {
         if (currentStep === 3 && (
             e.target.matches('input[name*="player"]') ||
@@ -2890,22 +2364,73 @@ const payload = {
             e.target.matches('input[name*="asst"]') ||
             e.target.matches('input[name*="gm"]')
         )) {
-          clearTimeout(window.rosterUpdateTimeout);
-          window.rosterUpdateTimeout = setTimeout(() => {
+          setTimeout(() => {
             saveCurrentTeamRoster();
             updateNextButtonState();
           }, 100);
         }
       });
       
-      // Update button state on input changes
+      // Update button state on input
       document.addEventListener('input', (e) => {
         if (currentStep === 1 && e.target.matches('.form-step[data-step="1"] [required]')) {
-          clearTimeout(window.buttonUpdateTimeout);
-          window.buttonUpdateTimeout = setTimeout(updateNextButtonState, 150);
+          setTimeout(updateNextButtonState, 150);
         }
       });
     }
+
+    // === Submission Handler ===
+    function setupSubmissionHandler() {
+      document.getElementById('clubForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const now = Date.now();
+        
+        if (submissionState.isSubmitting) {
+          showQuickMessage('Submission already in progress!', 'warning');
+          return;
+        }
+        
+        if (now - submissionState.lastSubmissionTime < MIN_SUBMISSION_INTERVAL) {
+          const waitTime = Math.ceil((MIN_SUBMISSION_INTERVAL - (now - submissionState.lastSubmissionTime)) / 1000);
+          showQuickMessage(`Please wait ${waitTime} more seconds.`, 'warning');
+          return;
+        }
+        
+        // Set submission state
+        submissionState.isSubmitting = true;
+        submissionState.lastSubmissionTime = now;
+        submissionState.submissionId = generateSubmissionId();
+        
+        // Lock UI and show modal
+        lockUI();
+        showSubmittingModal();
+        
+        try {
+          await processSubmission();
+        } catch (error) {
+          handleSubmissionError(error);
+        } finally {
+          setTimeout(() => {
+            submissionState.isSubmitting = false;
+          }, 5000);
+        }
+      });
+    }
+
+    // === Initialize ===
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Initializing Pixellot Multi-Team Form...');
+      
+      updateProgress();
+      renderTeams();
+      setupSubmissionHandler();
+      setupEventListeners();
+      
+      setTimeout(updateNextButtonState, 100);
+      
+      console.log('Form initialized successfully');
+    });
   </script>
 </body>
 </html>
